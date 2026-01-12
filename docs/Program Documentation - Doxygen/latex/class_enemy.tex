@@ -1,0 +1,322 @@
+\doxysection{Enemy Class Reference}
+\hypertarget{class_enemy}{}\label{class_enemy}\index{Enemy@{Enemy}}
+
+
+Represents an enemy character in the game.  
+
+
+
+
+{\ttfamily \#include $<$Enemy.\+h$>$}
+
+Inheritance diagram for Enemy\+:\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[height=2.000000cm]{class_enemy}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{class_enemy_a0169abc262d77d119fce15ebfa71ac16}{Enemy}} (int posX, int posY, const std\+::string \&enemy\+Type, int \mbox{\hyperlink{class_enemy_a439cee8fd31be60df621fd1179d5855c}{texture\+Offset}}, int \mbox{\hyperlink{class_enemy_a4969f2e5372ae6840aba5cd0b8059a0a}{damage}}, size\+\_\+t attack\+CD, size\+\_\+t move\+CD, int \mbox{\hyperlink{class_enemy_a4754b00e9ff05f83a293f74324016c17}{level}}, int given\+Hp)
+\begin{DoxyCompactList}\small\item\em Constructor for \doxylink{class_enemy}{Enemy} class. \end{DoxyCompactList}\item 
+virtual void \mbox{\hyperlink{class_enemy_a1d83596e97b37e5887ff4d03a21752b9}{attack}} (\mbox{\hyperlink{class_game_character}{Game\+Character}} \&target)=0
+\begin{DoxyCompactList}\small\item\em Attack function (pure virtual, to be overridden by derived classes). \end{DoxyCompactList}\item 
+virtual void \mbox{\hyperlink{class_enemy_a1c208ac4a80b892f9692222bcb96f6ae}{move}} ()=0
+\begin{DoxyCompactList}\small\item\em Move function (pure virtual, to be overridden by derived classes). \end{DoxyCompactList}\item 
+virtual void \mbox{\hyperlink{class_enemy_aef4e52f6273c61bc8682b85db7f23003}{move}} (int endX, int endY)=0
+\begin{DoxyCompactList}\small\item\em Move function with specified destination (pure virtual, to be overridden by derived classes). \end{DoxyCompactList}\item 
+virtual std\+::unique\+\_\+ptr$<$ \mbox{\hyperlink{class_item}{Item}} $>$ \mbox{\hyperlink{class_enemy_af5af38a95f6b66057abc5ffc77e5bf2b}{die}} ()=0
+\begin{DoxyCompactList}\small\item\em Function to handle enemy\textquotesingle{}s death and drop item (pure virtual, to be overridden by derived classes). \end{DoxyCompactList}\item 
+virtual std\+::unique\+\_\+ptr$<$ \mbox{\hyperlink{class_item}{Item}} $>$ \mbox{\hyperlink{class_enemy_a645d5f3bb09fea252ae9488ae46bf27b}{drop\+Item}} ()=0
+\begin{DoxyCompactList}\small\item\em Function to drop an item when enemy is killed (pure virtual, to be overridden by derived classes). \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{class_enemy_ab99b5be8ee4199a9cecf4b4ecd5b5903}{reset\+Attack\+Radius\+Time}} ()
+\begin{DoxyCompactList}\small\item\em Reset the time when enemy entered attack radius. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{class_enemy_a4478c5a50575d4c9051184f9b613290f}{reset\+Move\+Radius\+Time}} ()
+\begin{DoxyCompactList}\small\item\em Reset the time when enemy entered move radius. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{class_enemy_a3ee49087a55de84f6e92bab44965fd0d}{is\+Time\+To\+Attack}} () const
+\begin{DoxyCompactList}\small\item\em Check if it\textquotesingle{}s time for the enemy to attack. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{class_enemy_a7d21c2749c9f27883b6c6661c3f35ec2}{is\+Time\+To\+Move}} () const
+\begin{DoxyCompactList}\small\item\em Check if it\textquotesingle{}s time for the enemy to move. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Public Attributes}
+\begin{DoxyCompactItemize}
+\item 
+int \mbox{\hyperlink{class_enemy_a3f489990c857f70c344988fe250effdf}{x}}
+\item 
+int \mbox{\hyperlink{class_enemy_ae6f21ae3cc9bbc056cdff18d2044cfdd}{y}}
+\item 
+int \mbox{\hyperlink{class_enemy_a278d70100af07c946743db1b7a1a9f59}{hp}} = 100
+\item 
+int \mbox{\hyperlink{class_enemy_ab48bc28310a5ca396fbfaf6edc74996d}{max\+Hp}} = 100
+\item 
+std\+::string \mbox{\hyperlink{class_enemy_a74b29e72a00003c3a2a17b1778b7fe1f}{type}}
+\item 
+int \mbox{\hyperlink{class_enemy_a4754b00e9ff05f83a293f74324016c17}{level}} = 1
+\item 
+int \mbox{\hyperlink{class_enemy_a439cee8fd31be60df621fd1179d5855c}{texture\+Offset}}
+\item 
+int \mbox{\hyperlink{class_enemy_a4969f2e5372ae6840aba5cd0b8059a0a}{damage}}
+\item 
+std\+::chrono\+::steady\+\_\+clock\+::time\+\_\+point \mbox{\hyperlink{class_enemy_a60083ac087c5f650fa6634ffca9f2515}{enter\+Attack\+Radius\+Time}}
+\item 
+std\+::chrono\+::steady\+\_\+clock\+::time\+\_\+point \mbox{\hyperlink{class_enemy_abb6dbdadc8e64928b49d35a29a183570}{enter\+Move\+Radius\+Time}}
+\item 
+size\+\_\+t \mbox{\hyperlink{class_enemy_a4166cbdbccbeea4e39ebcbc11b0baefa}{attack\+Cooldown}}
+\item 
+size\+\_\+t \mbox{\hyperlink{class_enemy_a483716a14c4797f3216f1aa7391f7c88}{move\+Cooldown}}
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Represents an enemy character in the game. 
+
+\doxysubsection{Constructor \& Destructor Documentation}
+\Hypertarget{class_enemy_a0169abc262d77d119fce15ebfa71ac16}\index{Enemy@{Enemy}!Enemy@{Enemy}}
+\index{Enemy@{Enemy}!Enemy@{Enemy}}
+\doxysubsubsection{\texorpdfstring{Enemy()}{Enemy()}}
+{\footnotesize\ttfamily \label{class_enemy_a0169abc262d77d119fce15ebfa71ac16} 
+Enemy\+::\+Enemy (\begin{DoxyParamCaption}\item[{int}]{posX}{, }\item[{int}]{posY}{, }\item[{const std\+::string \&}]{enemy\+Type}{, }\item[{int}]{texture\+Offset}{, }\item[{int}]{damage}{, }\item[{size\+\_\+t}]{attack\+CD}{, }\item[{size\+\_\+t}]{move\+CD}{, }\item[{int}]{level}{, }\item[{int}]{given\+Hp}{}\end{DoxyParamCaption})}
+
+
+
+Constructor for \doxylink{class_enemy}{Enemy} class. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em posX} & Initial X-\/coordinate of the enemy \\
+\hline
+{\em posY} & Initial Y-\/coordinate of the enemy \\
+\hline
+{\em enemy\+Type} & Type of the enemy \\
+\hline
+{\em texture\+Offset} & Offset for texture coordinates \\
+\hline
+{\em damage} & Damage dealt by the enemy \\
+\hline
+{\em attack\+CD} & Cooldown duration for enemy attacks \\
+\hline
+{\em move\+CD} & Cooldown duration for enemy movements \\
+\hline
+{\em level} & Level of the enemy \\
+\hline
+{\em given\+Hp} & Initial hit points of the enemy \\
+\hline
+\end{DoxyParams}
+
+
+\doxysubsection{Member Function Documentation}
+\Hypertarget{class_enemy_a1d83596e97b37e5887ff4d03a21752b9}\index{Enemy@{Enemy}!attack@{attack}}
+\index{attack@{attack}!Enemy@{Enemy}}
+\doxysubsubsection{\texorpdfstring{attack()}{attack()}}
+{\footnotesize\ttfamily \label{class_enemy_a1d83596e97b37e5887ff4d03a21752b9} 
+virtual void Enemy\+::attack (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{class_game_character}{Game\+Character}} \&}]{target}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [pure virtual]}}
+
+
+
+Attack function (pure virtual, to be overridden by derived classes). 
+
+
+\begin{DoxyParams}{Parameters}
+{\em target} & Reference to the target character to attack \\
+\hline
+\end{DoxyParams}
+
+
+Implemented in \mbox{\hyperlink{class_shape_shifter_aaf6bd3dc76c682f18032d87eddd50ec6}{Shape\+Shifter}}, and \mbox{\hyperlink{class_skeleton_ad3610e3b3fd8e5c16aea3ed306011771}{Skeleton}}.
+
+\Hypertarget{class_enemy_af5af38a95f6b66057abc5ffc77e5bf2b}\index{Enemy@{Enemy}!die@{die}}
+\index{die@{die}!Enemy@{Enemy}}
+\doxysubsubsection{\texorpdfstring{die()}{die()}}
+{\footnotesize\ttfamily \label{class_enemy_af5af38a95f6b66057abc5ffc77e5bf2b} 
+virtual std\+::unique\+\_\+ptr$<$ \mbox{\hyperlink{class_item}{Item}} $>$ Enemy\+::die (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [pure virtual]}}
+
+
+
+Function to handle enemy\textquotesingle{}s death and drop item (pure virtual, to be overridden by derived classes). 
+
+\begin{DoxyReturn}{Returns}
+Unique pointer to the dropped item 
+\end{DoxyReturn}
+
+
+Implemented in \mbox{\hyperlink{class_shape_shifter_ac907e5a10eb056f25dc35999449ef34e}{Shape\+Shifter}}, and \mbox{\hyperlink{class_skeleton_ab9f5a4d98dad1da428297a834a4eecab}{Skeleton}}.
+
+\Hypertarget{class_enemy_a645d5f3bb09fea252ae9488ae46bf27b}\index{Enemy@{Enemy}!dropItem@{dropItem}}
+\index{dropItem@{dropItem}!Enemy@{Enemy}}
+\doxysubsubsection{\texorpdfstring{dropItem()}{dropItem()}}
+{\footnotesize\ttfamily \label{class_enemy_a645d5f3bb09fea252ae9488ae46bf27b} 
+virtual std\+::unique\+\_\+ptr$<$ \mbox{\hyperlink{class_item}{Item}} $>$ Enemy\+::drop\+Item (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [pure virtual]}}
+
+
+
+Function to drop an item when enemy is killed (pure virtual, to be overridden by derived classes). 
+
+\begin{DoxyReturn}{Returns}
+Unique pointer to the dropped item 
+\end{DoxyReturn}
+
+
+Implemented in \mbox{\hyperlink{class_shape_shifter_a22fea75a843a63d6132a7ec54ed129b2}{Shape\+Shifter}}, and \mbox{\hyperlink{class_skeleton_accf7b4a8911fe4700b711e5540f4039e}{Skeleton}}.
+
+\Hypertarget{class_enemy_a3ee49087a55de84f6e92bab44965fd0d}\index{Enemy@{Enemy}!isTimeToAttack@{isTimeToAttack}}
+\index{isTimeToAttack@{isTimeToAttack}!Enemy@{Enemy}}
+\doxysubsubsection{\texorpdfstring{isTimeToAttack()}{isTimeToAttack()}}
+{\footnotesize\ttfamily \label{class_enemy_a3ee49087a55de84f6e92bab44965fd0d} 
+bool Enemy\+::is\+Time\+To\+Attack (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const}
+
+
+
+Check if it\textquotesingle{}s time for the enemy to attack. 
+
+\begin{DoxyReturn}{Returns}
+True if it\textquotesingle{}s time to attack, false otherwise 
+\end{DoxyReturn}
+\Hypertarget{class_enemy_a7d21c2749c9f27883b6c6661c3f35ec2}\index{Enemy@{Enemy}!isTimeToMove@{isTimeToMove}}
+\index{isTimeToMove@{isTimeToMove}!Enemy@{Enemy}}
+\doxysubsubsection{\texorpdfstring{isTimeToMove()}{isTimeToMove()}}
+{\footnotesize\ttfamily \label{class_enemy_a7d21c2749c9f27883b6c6661c3f35ec2} 
+bool Enemy\+::is\+Time\+To\+Move (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const}
+
+
+
+Check if it\textquotesingle{}s time for the enemy to move. 
+
+\begin{DoxyReturn}{Returns}
+True if it\textquotesingle{}s time to move, false otherwise 
+\end{DoxyReturn}
+\Hypertarget{class_enemy_a1c208ac4a80b892f9692222bcb96f6ae}\index{Enemy@{Enemy}!move@{move}}
+\index{move@{move}!Enemy@{Enemy}}
+\doxysubsubsection{\texorpdfstring{move()}{move()}\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
+{\footnotesize\ttfamily \label{class_enemy_a1c208ac4a80b892f9692222bcb96f6ae} 
+virtual void Enemy\+::move (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [pure virtual]}}
+
+
+
+Move function (pure virtual, to be overridden by derived classes). 
+
+
+
+Implemented in \mbox{\hyperlink{class_shape_shifter_ad7dc5bc20d3467ddd83027f805dae49f}{Shape\+Shifter}}, and \mbox{\hyperlink{class_skeleton_ab3c07697dc259376186782a899d9a33e}{Skeleton}}.
+
+\Hypertarget{class_enemy_aef4e52f6273c61bc8682b85db7f23003}\index{Enemy@{Enemy}!move@{move}}
+\index{move@{move}!Enemy@{Enemy}}
+\doxysubsubsection{\texorpdfstring{move()}{move()}\hspace{0.1cm}{\footnotesize\ttfamily [2/2]}}
+{\footnotesize\ttfamily \label{class_enemy_aef4e52f6273c61bc8682b85db7f23003} 
+virtual void Enemy\+::move (\begin{DoxyParamCaption}\item[{int}]{endX}{, }\item[{int}]{endY}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [pure virtual]}}
+
+
+
+Move function with specified destination (pure virtual, to be overridden by derived classes). 
+
+
+\begin{DoxyParams}{Parameters}
+{\em endX} & X-\/coordinate of the destination \\
+\hline
+{\em endY} & Y-\/coordinate of the destination \\
+\hline
+\end{DoxyParams}
+
+
+Implemented in \mbox{\hyperlink{class_shape_shifter_a64268283f167ef3652944d2fe9cdc9b8}{Shape\+Shifter}}, and \mbox{\hyperlink{class_skeleton_ab112e7e70c5655f2a52e7f3e02b895e4}{Skeleton}}.
+
+\Hypertarget{class_enemy_ab99b5be8ee4199a9cecf4b4ecd5b5903}\index{Enemy@{Enemy}!resetAttackRadiusTime@{resetAttackRadiusTime}}
+\index{resetAttackRadiusTime@{resetAttackRadiusTime}!Enemy@{Enemy}}
+\doxysubsubsection{\texorpdfstring{resetAttackRadiusTime()}{resetAttackRadiusTime()}}
+{\footnotesize\ttfamily \label{class_enemy_ab99b5be8ee4199a9cecf4b4ecd5b5903} 
+void Enemy\+::reset\+Attack\+Radius\+Time (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Reset the time when enemy entered attack radius. 
+
+\Hypertarget{class_enemy_a4478c5a50575d4c9051184f9b613290f}\index{Enemy@{Enemy}!resetMoveRadiusTime@{resetMoveRadiusTime}}
+\index{resetMoveRadiusTime@{resetMoveRadiusTime}!Enemy@{Enemy}}
+\doxysubsubsection{\texorpdfstring{resetMoveRadiusTime()}{resetMoveRadiusTime()}}
+{\footnotesize\ttfamily \label{class_enemy_a4478c5a50575d4c9051184f9b613290f} 
+void Enemy\+::reset\+Move\+Radius\+Time (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Reset the time when enemy entered move radius. 
+
+
+
+\doxysubsection{Member Data Documentation}
+\Hypertarget{class_enemy_a4166cbdbccbeea4e39ebcbc11b0baefa}\index{Enemy@{Enemy}!attackCooldown@{attackCooldown}}
+\index{attackCooldown@{attackCooldown}!Enemy@{Enemy}}
+\doxysubsubsection{\texorpdfstring{attackCooldown}{attackCooldown}}
+{\footnotesize\ttfamily \label{class_enemy_a4166cbdbccbeea4e39ebcbc11b0baefa} 
+size\+\_\+t Enemy\+::attack\+Cooldown}
+
+Cooldown duration for enemy attacks \Hypertarget{class_enemy_a4969f2e5372ae6840aba5cd0b8059a0a}\index{Enemy@{Enemy}!damage@{damage}}
+\index{damage@{damage}!Enemy@{Enemy}}
+\doxysubsubsection{\texorpdfstring{damage}{damage}}
+{\footnotesize\ttfamily \label{class_enemy_a4969f2e5372ae6840aba5cd0b8059a0a} 
+int Enemy\+::damage}
+
+Damage dealt by the enemy \Hypertarget{class_enemy_a60083ac087c5f650fa6634ffca9f2515}\index{Enemy@{Enemy}!enterAttackRadiusTime@{enterAttackRadiusTime}}
+\index{enterAttackRadiusTime@{enterAttackRadiusTime}!Enemy@{Enemy}}
+\doxysubsubsection{\texorpdfstring{enterAttackRadiusTime}{enterAttackRadiusTime}}
+{\footnotesize\ttfamily \label{class_enemy_a60083ac087c5f650fa6634ffca9f2515} 
+std\+::chrono\+::steady\+\_\+clock\+::time\+\_\+point Enemy\+::enter\+Attack\+Radius\+Time}
+
+Time when enemy entered attack radius \Hypertarget{class_enemy_abb6dbdadc8e64928b49d35a29a183570}\index{Enemy@{Enemy}!enterMoveRadiusTime@{enterMoveRadiusTime}}
+\index{enterMoveRadiusTime@{enterMoveRadiusTime}!Enemy@{Enemy}}
+\doxysubsubsection{\texorpdfstring{enterMoveRadiusTime}{enterMoveRadiusTime}}
+{\footnotesize\ttfamily \label{class_enemy_abb6dbdadc8e64928b49d35a29a183570} 
+std\+::chrono\+::steady\+\_\+clock\+::time\+\_\+point Enemy\+::enter\+Move\+Radius\+Time}
+
+Time when enemy entered move radius \Hypertarget{class_enemy_a278d70100af07c946743db1b7a1a9f59}\index{Enemy@{Enemy}!hp@{hp}}
+\index{hp@{hp}!Enemy@{Enemy}}
+\doxysubsubsection{\texorpdfstring{hp}{hp}}
+{\footnotesize\ttfamily \label{class_enemy_a278d70100af07c946743db1b7a1a9f59} 
+int Enemy\+::hp = 100}
+
+Current hit points of the enemy \Hypertarget{class_enemy_a4754b00e9ff05f83a293f74324016c17}\index{Enemy@{Enemy}!level@{level}}
+\index{level@{level}!Enemy@{Enemy}}
+\doxysubsubsection{\texorpdfstring{level}{level}}
+{\footnotesize\ttfamily \label{class_enemy_a4754b00e9ff05f83a293f74324016c17} 
+int Enemy\+::level = 1}
+
+Level of the enemy \Hypertarget{class_enemy_ab48bc28310a5ca396fbfaf6edc74996d}\index{Enemy@{Enemy}!maxHp@{maxHp}}
+\index{maxHp@{maxHp}!Enemy@{Enemy}}
+\doxysubsubsection{\texorpdfstring{maxHp}{maxHp}}
+{\footnotesize\ttfamily \label{class_enemy_ab48bc28310a5ca396fbfaf6edc74996d} 
+int Enemy\+::max\+Hp = 100}
+
+Maximum hit points of the enemy \Hypertarget{class_enemy_a483716a14c4797f3216f1aa7391f7c88}\index{Enemy@{Enemy}!moveCooldown@{moveCooldown}}
+\index{moveCooldown@{moveCooldown}!Enemy@{Enemy}}
+\doxysubsubsection{\texorpdfstring{moveCooldown}{moveCooldown}}
+{\footnotesize\ttfamily \label{class_enemy_a483716a14c4797f3216f1aa7391f7c88} 
+size\+\_\+t Enemy\+::move\+Cooldown}
+
+Cooldown duration for enemy movements \Hypertarget{class_enemy_a439cee8fd31be60df621fd1179d5855c}\index{Enemy@{Enemy}!textureOffset@{textureOffset}}
+\index{textureOffset@{textureOffset}!Enemy@{Enemy}}
+\doxysubsubsection{\texorpdfstring{textureOffset}{textureOffset}}
+{\footnotesize\ttfamily \label{class_enemy_a439cee8fd31be60df621fd1179d5855c} 
+int Enemy\+::texture\+Offset}
+
+Offset for texture coordinates \Hypertarget{class_enemy_a74b29e72a00003c3a2a17b1778b7fe1f}\index{Enemy@{Enemy}!type@{type}}
+\index{type@{type}!Enemy@{Enemy}}
+\doxysubsubsection{\texorpdfstring{type}{type}}
+{\footnotesize\ttfamily \label{class_enemy_a74b29e72a00003c3a2a17b1778b7fe1f} 
+std\+::string Enemy\+::type}
+
+Type of the enemy \Hypertarget{class_enemy_a3f489990c857f70c344988fe250effdf}\index{Enemy@{Enemy}!x@{x}}
+\index{x@{x}!Enemy@{Enemy}}
+\doxysubsubsection{\texorpdfstring{x}{x}}
+{\footnotesize\ttfamily \label{class_enemy_a3f489990c857f70c344988fe250effdf} 
+int Enemy\+::x}
+
+X-\/coordinate of the enemy \Hypertarget{class_enemy_ae6f21ae3cc9bbc056cdff18d2044cfdd}\index{Enemy@{Enemy}!y@{y}}
+\index{y@{y}!Enemy@{Enemy}}
+\doxysubsubsection{\texorpdfstring{y}{y}}
+{\footnotesize\ttfamily \label{class_enemy_ae6f21ae3cc9bbc056cdff18d2044cfdd} 
+int Enemy\+::y}
+
+Y-\/coordinate of the enemy 
+
+The documentation for this class was generated from the following files\+:\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{_enemy_8h}{Enemy.\+h}}\item 
+\mbox{\hyperlink{_enemy_8cpp}{Enemy.\+cpp}}\end{DoxyCompactItemize}

@@ -1,0 +1,136 @@
+\doxysection{Binary\+Room Class Reference}
+\hypertarget{class_binary_room}{}\label{class_binary_room}\index{BinaryRoom@{BinaryRoom}}
+
+
+Represents a binary room in the dungeon.  
+
+
+
+
+{\ttfamily \#include $<$Dungeon\+Generator.\+h$>$}
+
+Inheritance diagram for Binary\+Room\+:\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[height=2.000000cm]{class_binary_room}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{class_binary_room_a8945bd1a763ae4a784b9454748bc9012}{Binary\+Room}} (int left, int right, int top, int bottom)
+\begin{DoxyCompactList}\small\item\em Constructor for the \doxylink{class_binary_room}{Binary\+Room} class. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{class_binary_room_acdad6043e2a89a0cfe91678073440d18}{Is\+Leaf}} () const
+\item 
+void \mbox{\hyperlink{class_binary_room_adecb8e7804d6ed060c4a991ee9be246f}{Split}} ()
+\item 
+void \mbox{\hyperlink{class_binary_room_a3316d5a06ba6c2a84d53b7b879d0f8bc}{Draw}} (std\+::vector$<$ std\+::vector$<$ int $>$ $>$ \&map) override
+\item 
+void \mbox{\hyperlink{class_binary_room_a1108459efd780e1d744ea9df6a2b36ab}{Trim}} ()
+\item 
+void \mbox{\hyperlink{class_binary_room_aa4494c38ed189dd24ea3f31febe9f091}{Add\+Corridors}} (std\+::vector$<$ std\+::vector$<$ int $>$ $>$ \&map)
+\end{DoxyCompactItemize}
+\doxysubsection*{Public Member Functions inherited from \mbox{\hyperlink{class_room}{Room}}}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{class_room_ab5c6574cec86bb5231873c8cf4da8901}{Room}} (int \mbox{\hyperlink{class_room_ac50e557ee1fdae28865490fe382e8844}{startX}}, int \mbox{\hyperlink{class_room_a057a0d675924783103175abf15496080}{startY}}, int \mbox{\hyperlink{class_room_aff38cc2c64cb82e33d3123063ac86ab3}{endX}}, int \mbox{\hyperlink{class_room_a5f66ceb2aa93a674a4aa12e5cc03ef95}{endY}})
+\begin{DoxyCompactList}\small\item\em Constructor for the \doxylink{class_room}{Room} class. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{class_room_ac2474f80787ca6452202fbee751e50c8}{Get\+Left}} () const
+\item 
+int \mbox{\hyperlink{class_room_a4a74755751c67ee5429a26abd8cd46db}{Get\+Right}} () const
+\item 
+int \mbox{\hyperlink{class_room_acef442ad3fbc894e90674d0cf50fcb18}{Get\+Top}} () const
+\item 
+int \mbox{\hyperlink{class_room_a1d29822a3b024f24be5b9a9ea0b2f581}{Get\+Bottom}} () const
+\item 
+virtual void \mbox{\hyperlink{class_room_aef4b7e9f5a70f2bf711b02370c48ae3e}{Add\+Enemy}} (std\+::vector$<$ std\+::vector$<$ int $>$ $>$ \&map)
+\begin{DoxyCompactList}\small\item\em Add enemies to the room. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Additional Inherited Members}
+\doxysubsection*{Protected Member Functions inherited from \mbox{\hyperlink{class_room}{Room}}}
+\begin{DoxyCompactItemize}
+\item 
+int \mbox{\hyperlink{class_room_a2312578123bf62f376b42297d08f87a2}{Get\+Width}} () const
+\item 
+int \mbox{\hyperlink{class_room_a8b58bd01ee826e8cba53d9af6fe317e8}{Get\+Height}} () const
+\end{DoxyCompactItemize}
+\doxysubsection*{Protected Attributes inherited from \mbox{\hyperlink{class_room}{Room}}}
+\begin{DoxyCompactItemize}
+\item 
+int \mbox{\hyperlink{class_room_ac50e557ee1fdae28865490fe382e8844}{startX}}
+\item 
+int \mbox{\hyperlink{class_room_aff38cc2c64cb82e33d3123063ac86ab3}{endX}}
+\item 
+int \mbox{\hyperlink{class_room_a057a0d675924783103175abf15496080}{startY}}
+\item 
+int \mbox{\hyperlink{class_room_a5f66ceb2aa93a674a4aa12e5cc03ef95}{endY}}
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Represents a binary room in the dungeon. 
+
+\doxysubsection{Constructor \& Destructor Documentation}
+\Hypertarget{class_binary_room_a8945bd1a763ae4a784b9454748bc9012}\index{BinaryRoom@{BinaryRoom}!BinaryRoom@{BinaryRoom}}
+\index{BinaryRoom@{BinaryRoom}!BinaryRoom@{BinaryRoom}}
+\doxysubsubsection{\texorpdfstring{BinaryRoom()}{BinaryRoom()}}
+{\footnotesize\ttfamily \label{class_binary_room_a8945bd1a763ae4a784b9454748bc9012} 
+Binary\+Room\+::\+Binary\+Room (\begin{DoxyParamCaption}\item[{int}]{left}{, }\item[{int}]{right}{, }\item[{int}]{top}{, }\item[{int}]{bottom}{}\end{DoxyParamCaption})}
+
+
+
+Constructor for the \doxylink{class_binary_room}{Binary\+Room} class. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em left} & Left boundary of the room \\
+\hline
+{\em right} & Right boundary of the room \\
+\hline
+{\em top} & Top boundary of the room \\
+\hline
+{\em bottom} & Bottom boundary of the room \\
+\hline
+\end{DoxyParams}
+
+
+\doxysubsection{Member Function Documentation}
+\Hypertarget{class_binary_room_aa4494c38ed189dd24ea3f31febe9f091}\index{BinaryRoom@{BinaryRoom}!AddCorridors@{AddCorridors}}
+\index{AddCorridors@{AddCorridors}!BinaryRoom@{BinaryRoom}}
+\doxysubsubsection{\texorpdfstring{AddCorridors()}{AddCorridors()}}
+{\footnotesize\ttfamily \label{class_binary_room_aa4494c38ed189dd24ea3f31febe9f091} 
+void Binary\+Room\+::\+Add\+Corridors (\begin{DoxyParamCaption}\item[{std\+::vector$<$ std\+::vector$<$ int $>$ $>$ \&}]{map}{}\end{DoxyParamCaption})}
+
+Add corridors to the room \Hypertarget{class_binary_room_a3316d5a06ba6c2a84d53b7b879d0f8bc}\index{BinaryRoom@{BinaryRoom}!Draw@{Draw}}
+\index{Draw@{Draw}!BinaryRoom@{BinaryRoom}}
+\doxysubsubsection{\texorpdfstring{Draw()}{Draw()}}
+{\footnotesize\ttfamily \label{class_binary_room_a3316d5a06ba6c2a84d53b7b879d0f8bc} 
+void Binary\+Room\+::\+Draw (\begin{DoxyParamCaption}\item[{std\+::vector$<$ std\+::vector$<$ int $>$ $>$ \&}]{map}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [override]}, {\ttfamily [virtual]}}
+
+Draw the room 
+
+Reimplemented from \mbox{\hyperlink{class_room_aceaabb728e0ac708556cfa1e095098ba}{Room}}.
+
+\Hypertarget{class_binary_room_acdad6043e2a89a0cfe91678073440d18}\index{BinaryRoom@{BinaryRoom}!IsLeaf@{IsLeaf}}
+\index{IsLeaf@{IsLeaf}!BinaryRoom@{BinaryRoom}}
+\doxysubsubsection{\texorpdfstring{IsLeaf()}{IsLeaf()}}
+{\footnotesize\ttfamily \label{class_binary_room_acdad6043e2a89a0cfe91678073440d18} 
+bool Binary\+Room\+::\+Is\+Leaf (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const}
+
+Check if the room is a leaf \Hypertarget{class_binary_room_adecb8e7804d6ed060c4a991ee9be246f}\index{BinaryRoom@{BinaryRoom}!Split@{Split}}
+\index{Split@{Split}!BinaryRoom@{BinaryRoom}}
+\doxysubsubsection{\texorpdfstring{Split()}{Split()}}
+{\footnotesize\ttfamily \label{class_binary_room_adecb8e7804d6ed060c4a991ee9be246f} 
+void Binary\+Room\+::\+Split (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+Split the room \Hypertarget{class_binary_room_a1108459efd780e1d744ea9df6a2b36ab}\index{BinaryRoom@{BinaryRoom}!Trim@{Trim}}
+\index{Trim@{Trim}!BinaryRoom@{BinaryRoom}}
+\doxysubsubsection{\texorpdfstring{Trim()}{Trim()}}
+{\footnotesize\ttfamily \label{class_binary_room_a1108459efd780e1d744ea9df6a2b36ab} 
+void Binary\+Room\+::\+Trim (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+Trim the room 
+
+The documentation for this class was generated from the following files\+:\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{_dungeon_generator_8h}{Dungeon\+Generator.\+h}}\item 
+\mbox{\hyperlink{_dungeon_generator_8cpp}{Dungeon\+Generator.\+cpp}}\end{DoxyCompactItemize}

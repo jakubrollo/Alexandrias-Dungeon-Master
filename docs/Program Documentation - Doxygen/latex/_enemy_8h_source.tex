@@ -1,0 +1,75 @@
+\doxysection{Enemy.\+h}
+\hypertarget{_enemy_8h_source}{}\label{_enemy_8h_source}\mbox{\hyperlink{_enemy_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{preprocessor}{\#ifndef\ ENEMY\_H}}
+\DoxyCodeLine{00002\ \textcolor{preprocessor}{\#define\ ENEMY\_H}}
+\DoxyCodeLine{00003\ }
+\DoxyCodeLine{00004\ \textcolor{preprocessor}{\#include\ <SFML/Graphics.hpp>}}
+\DoxyCodeLine{00005\ \textcolor{preprocessor}{\#include\ <iostream>}}
+\DoxyCodeLine{00006\ \textcolor{preprocessor}{\#include\ <string>}}
+\DoxyCodeLine{00007\ \textcolor{preprocessor}{\#include\ <chrono>}}
+\DoxyCodeLine{00008\ \textcolor{preprocessor}{\#include\ <memory>}}
+\DoxyCodeLine{00009\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{_item_8h}{Item.h}}"{}}}
+\DoxyCodeLine{00010\ }
+\DoxyCodeLine{00011\ \textcolor{keyword}{class\ }\mbox{\hyperlink{class_game_character}{GameCharacter}};\ \textcolor{comment}{//\ Forward\ declaration}}
+\DoxyCodeLine{00012\ }
+\DoxyCodeLine{00017\ \textcolor{keyword}{class\ }\mbox{\hyperlink{class_enemy}{Enemy}}\ \{}
+\DoxyCodeLine{00018\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00019\ \ \ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{class_enemy_a3f489990c857f70c344988fe250effdf}{x}};\ }
+\DoxyCodeLine{00020\ \ \ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{class_enemy_ae6f21ae3cc9bbc056cdff18d2044cfdd}{y}};\ }
+\DoxyCodeLine{00022\ \ \ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{class_enemy_a278d70100af07c946743db1b7a1a9f59}{hp}}\ =\ 100;\ }
+\DoxyCodeLine{00023\ \ \ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{class_enemy_ab48bc28310a5ca396fbfaf6edc74996d}{maxHp}}\ =\ 100;\ }
+\DoxyCodeLine{00025\ \ \ \ \ std::string\ \mbox{\hyperlink{class_enemy_a74b29e72a00003c3a2a17b1778b7fe1f}{type}};\ }
+\DoxyCodeLine{00026\ \ \ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{class_enemy_a4754b00e9ff05f83a293f74324016c17}{level}}\ =\ 1;\ }
+\DoxyCodeLine{00028\ \ \ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{class_enemy_a439cee8fd31be60df621fd1179d5855c}{textureOffset}};\ }
+\DoxyCodeLine{00030\ \ \ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{class_enemy_a4969f2e5372ae6840aba5cd0b8059a0a}{damage}};\ }
+\DoxyCodeLine{00032\ \ \ \ \ std::chrono::steady\_clock::time\_point\ \mbox{\hyperlink{class_enemy_a60083ac087c5f650fa6634ffca9f2515}{enterAttackRadiusTime}};\ }
+\DoxyCodeLine{00033\ \ \ \ \ std::chrono::steady\_clock::time\_point\ \mbox{\hyperlink{class_enemy_abb6dbdadc8e64928b49d35a29a183570}{enterMoveRadiusTime}};\ }
+\DoxyCodeLine{00034\ \ \ \ \ \textcolor{keywordtype}{size\_t}\ \mbox{\hyperlink{class_enemy_a4166cbdbccbeea4e39ebcbc11b0baefa}{attackCooldown}};\ }
+\DoxyCodeLine{00035\ \ \ \ \ \textcolor{keywordtype}{size\_t}\ \mbox{\hyperlink{class_enemy_a483716a14c4797f3216f1aa7391f7c88}{moveCooldown}};\ }
+\DoxyCodeLine{00049\ \ \ \ \ \mbox{\hyperlink{class_enemy_a0169abc262d77d119fce15ebfa71ac16}{Enemy}}(\textcolor{keywordtype}{int}\ posX,\ \textcolor{keywordtype}{int}\ posY,\ \textcolor{keyword}{const}\ std::string\&\ enemyType,\ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{class_enemy_a439cee8fd31be60df621fd1179d5855c}{textureOffset}},\ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{class_enemy_a4969f2e5372ae6840aba5cd0b8059a0a}{damage}},\ \textcolor{keywordtype}{size\_t}\ attackCD,\ \textcolor{keywordtype}{size\_t}\ moveCD,\ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{class_enemy_a4754b00e9ff05f83a293f74324016c17}{level}},\ \textcolor{keywordtype}{int}\ givenHp);}
+\DoxyCodeLine{00050\ }
+\DoxyCodeLine{00055\ \ \ \ \ \textcolor{keyword}{virtual}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_enemy_a1d83596e97b37e5887ff4d03a21752b9}{attack}}(\mbox{\hyperlink{class_game_character}{GameCharacter}}\&\ target)\ =\ 0;}
+\DoxyCodeLine{00056\ }
+\DoxyCodeLine{00060\ \ \ \ \ \textcolor{keyword}{virtual}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_enemy_a1c208ac4a80b892f9692222bcb96f6ae}{move}}()\ =\ 0;}
+\DoxyCodeLine{00061\ }
+\DoxyCodeLine{00067\ \ \ \ \ \textcolor{keyword}{virtual}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_enemy_aef4e52f6273c61bc8682b85db7f23003}{move}}(\textcolor{keywordtype}{int}\ endX,\ \textcolor{keywordtype}{int}\ endY)\ =\ 0;}
+\DoxyCodeLine{00068\ }
+\DoxyCodeLine{00073\ \ \ \ \ \textcolor{keyword}{virtual}\ std::unique\_ptr<Item>\ \mbox{\hyperlink{class_enemy_af5af38a95f6b66057abc5ffc77e5bf2b}{die}}()\ =\ 0;}
+\DoxyCodeLine{00074\ }
+\DoxyCodeLine{00079\ \ \ \ \ \textcolor{keyword}{virtual}\ std::unique\_ptr<Item>\ \mbox{\hyperlink{class_enemy_a645d5f3bb09fea252ae9488ae46bf27b}{dropItem}}()\ =\ 0;}
+\DoxyCodeLine{00080\ }
+\DoxyCodeLine{00084\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_enemy_ab99b5be8ee4199a9cecf4b4ecd5b5903}{resetAttackRadiusTime}}();}
+\DoxyCodeLine{00085\ }
+\DoxyCodeLine{00089\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_enemy_a4478c5a50575d4c9051184f9b613290f}{resetMoveRadiusTime}}();}
+\DoxyCodeLine{00090\ }
+\DoxyCodeLine{00095\ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{class_enemy_a3ee49087a55de84f6e92bab44965fd0d}{isTimeToAttack}}()\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00096\ }
+\DoxyCodeLine{00101\ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{class_enemy_a7d21c2749c9f27883b6c6661c3f35ec2}{isTimeToMove}}()\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00102\ \};}
+\DoxyCodeLine{00103\ }
+\DoxyCodeLine{00108\ \textcolor{keyword}{class\ }\mbox{\hyperlink{class_shape_shifter}{ShapeShifter}}\ :\ \textcolor{keyword}{public}\ \mbox{\hyperlink{class_enemy}{Enemy}}\ \{}
+\DoxyCodeLine{00109\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00116\ \ \ \ \ \mbox{\hyperlink{class_shape_shifter_a20ccf3c7f917a506d912a2ea3f0986f3}{ShapeShifter}}(\textcolor{keywordtype}{int}\ posX,\ \textcolor{keywordtype}{int}\ posY,\ \textcolor{keywordtype}{int}\ levelNumber);}
+\DoxyCodeLine{00117\ }
+\DoxyCodeLine{00118\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_shape_shifter_ad7dc5bc20d3467ddd83027f805dae49f}{move}}()\ \textcolor{keyword}{override};}
+\DoxyCodeLine{00119\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_shape_shifter_ad7dc5bc20d3467ddd83027f805dae49f}{move}}(\textcolor{keywordtype}{int}\ endX,\ \textcolor{keywordtype}{int}\ endY)\ \textcolor{keyword}{override};}
+\DoxyCodeLine{00120\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_shape_shifter_aaf6bd3dc76c682f18032d87eddd50ec6}{attack}}(\mbox{\hyperlink{class_game_character}{GameCharacter}}\&\ target)\ \textcolor{keyword}{override};}
+\DoxyCodeLine{00121\ \ \ \ \ std::unique\_ptr<Item>\ \mbox{\hyperlink{class_shape_shifter_ac907e5a10eb056f25dc35999449ef34e}{die}}()\ \textcolor{keyword}{override};}
+\DoxyCodeLine{00122\ \ \ \ \ std::unique\_ptr<Item>\ \mbox{\hyperlink{class_shape_shifter_a22fea75a843a63d6132a7ec54ed129b2}{dropItem}}()\ \textcolor{keyword}{override};}
+\DoxyCodeLine{00123\ \};}
+\DoxyCodeLine{00124\ }
+\DoxyCodeLine{00129\ \textcolor{keyword}{class\ }\mbox{\hyperlink{class_skeleton}{Skeleton}}\ :\ \textcolor{keyword}{public}\ \mbox{\hyperlink{class_enemy}{Enemy}}\ \{}
+\DoxyCodeLine{00130\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00137\ \ \ \ \ \mbox{\hyperlink{class_skeleton_a94abc3c2a6f296ae4b5acc31ae4b4795}{Skeleton}}(\textcolor{keywordtype}{int}\ posX,\ \textcolor{keywordtype}{int}\ posY,\ \textcolor{keywordtype}{int}\ levelNumber);}
+\DoxyCodeLine{00138\ }
+\DoxyCodeLine{00139\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_skeleton_ab3c07697dc259376186782a899d9a33e}{move}}()\ \textcolor{keyword}{override};}
+\DoxyCodeLine{00140\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_skeleton_ab3c07697dc259376186782a899d9a33e}{move}}(\textcolor{keywordtype}{int}\ endX,\ \textcolor{keywordtype}{int}\ endY)\ \textcolor{keyword}{override};}
+\DoxyCodeLine{00141\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_skeleton_ad3610e3b3fd8e5c16aea3ed306011771}{attack}}(\mbox{\hyperlink{class_game_character}{GameCharacter}}\&\ target)\ \textcolor{keyword}{override};}
+\DoxyCodeLine{00142\ \ \ \ \ std::unique\_ptr<Item>\ \mbox{\hyperlink{class_skeleton_ab9f5a4d98dad1da428297a834a4eecab}{die}}()\ \textcolor{keyword}{override};}
+\DoxyCodeLine{00143\ \ \ \ \ std::unique\_ptr<Item>\ \mbox{\hyperlink{class_skeleton_accf7b4a8911fe4700b711e5540f4039e}{dropItem}}()\ \textcolor{keyword}{override};}
+\DoxyCodeLine{00144\ \};}
+\DoxyCodeLine{00145\ }
+\DoxyCodeLine{00146\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//\ ENEMY\_H}}
+
+\end{DoxyCode}

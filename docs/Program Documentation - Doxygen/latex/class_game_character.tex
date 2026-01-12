@@ -1,0 +1,286 @@
+\doxysection{Game\+Character Class Reference}
+\hypertarget{class_game_character}{}\label{class_game_character}\index{GameCharacter@{GameCharacter}}
+
+
+Represents the main character of the game.  
+
+
+
+
+{\ttfamily \#include $<$Game\+Character.\+h$>$}
+
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{class_game_character_a0a631e1bb755f4ee60111da5cded1191}{Game\+Character}} (int game\+Width, int game\+Length, int char\+Width, int char\+Length, const std\+::string \&item\+Set)
+\begin{DoxyCompactList}\small\item\em Constructor for the \doxylink{class_game_character}{Game\+Character} class. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{class_game_character_a22dfd8f009614a829d9c6501a321e29c}{equip\+Item}} (std\+::unique\+\_\+ptr$<$ \mbox{\hyperlink{class_item}{Item}} $>$ \&\&item)
+\begin{DoxyCompactList}\small\item\em Equip an item to the character. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{class_game_character_abcd8ae032aa9fcc37997f7217ac99b9c}{take\+Damage}} (int \mbox{\hyperlink{class_game_character_ab509b58101e9ca921d43f07791ccfaa1}{damage}})
+\begin{DoxyCompactList}\small\item\em Take damage from an attack. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{class_game_character_a5f74a77c693594e893a32cdb5ea89506}{can\+Attack}} ()
+\begin{DoxyCompactList}\small\item\em Check if the character can perform an attack. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{class_game_character_a68ef60ad21638c46bddf4247d46e7ca4}{set\+Armor\+Points}} ()
+\begin{DoxyCompactList}\small\item\em Set the armor points of the character. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{class_game_character_ab79ee9363b0f610cdce85d2a45bedb62}{set\+Light}} ()
+\begin{DoxyCompactList}\small\item\em Set the light radius of the character. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{class_game_character_acc20ff22327eb0301c8ab2de16eac92e}{set\+Damage}} ()
+\begin{DoxyCompactList}\small\item\em Set the damage of the character. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{class_game_character_addc028cacae685ffe03f8c726d322eb2}{set\+Game\+Sizes}} (int new\+Screen\+Width, int new\+Screen\+Length, int new\+Char\+Width, int new\+Char\+Length)
+\begin{DoxyCompactList}\small\item\em Set the sizes of the game and character windows. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{class_game_character_a43781b484b77df6d1cb36c54c8f0e676}{attack}} (int targetX, int targetY, \mbox{\hyperlink{class_dungeon}{Dungeon}} \&dungeon)
+\begin{DoxyCompactList}\small\item\em Attack an enemy in the dungeon. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{class_game_character_a578c03d6fd353a557b5c19a89920f5f7}{Display\+Inventory}} (sf\+::\+Render\+Window \&window)
+\begin{DoxyCompactList}\small\item\em Display the inventory of the character. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Public Attributes}
+\begin{DoxyCompactItemize}
+\item 
+int \mbox{\hyperlink{class_game_character_a78374fe8b69a6c8fc8f21c90d1a7c80d}{base\+Damage}} = 15
+\item 
+float \mbox{\hyperlink{class_game_character_a675fabbf4de4b7213f83d1af747fe6d9}{base\+Light}} = 500
+\item 
+int \mbox{\hyperlink{class_game_character_ac11b6b46b23fce375afca85a4c3a2b7a}{base\+Armor\+Points}} = 20
+\item 
+int \mbox{\hyperlink{class_game_character_acc10e872675788ebeb3967b620a96287}{hp}} = 100
+\item 
+int \mbox{\hyperlink{class_game_character_a9c3f2bb98432bfdab3c7d553510ae1fd}{armor\+Points}} = 0
+\item 
+int \mbox{\hyperlink{class_game_character_ab509b58101e9ca921d43f07791ccfaa1}{damage}} = \mbox{\hyperlink{class_game_character_a78374fe8b69a6c8fc8f21c90d1a7c80d}{base\+Damage}}
+\item 
+float \mbox{\hyperlink{class_game_character_a2b22e9b55d81c1feab676cdf40f53262}{light}} = \mbox{\hyperlink{class_game_character_a675fabbf4de4b7213f83d1af747fe6d9}{base\+Light}}
+\item 
+std\+::unique\+\_\+ptr$<$ \mbox{\hyperlink{class_item}{Item}} $>$ \mbox{\hyperlink{class_game_character_a5b69f855ab019a9740f5694baaf35d30}{lantern}} = nullptr
+\item 
+std\+::unique\+\_\+ptr$<$ \mbox{\hyperlink{class_item}{Item}} $>$ \mbox{\hyperlink{class_game_character_a153154ec79b5d6216cd970b36176077b}{armor}} = nullptr
+\item 
+std\+::unique\+\_\+ptr$<$ \mbox{\hyperlink{class_item}{Item}} $>$ \mbox{\hyperlink{class_game_character_a28ac38118209b1b42240c1faad6e809c}{sword}} = nullptr
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Represents the main character of the game. 
+
+\doxysubsection{Constructor \& Destructor Documentation}
+\Hypertarget{class_game_character_a0a631e1bb755f4ee60111da5cded1191}\index{GameCharacter@{GameCharacter}!GameCharacter@{GameCharacter}}
+\index{GameCharacter@{GameCharacter}!GameCharacter@{GameCharacter}}
+\doxysubsubsection{\texorpdfstring{GameCharacter()}{GameCharacter()}}
+{\footnotesize\ttfamily \label{class_game_character_a0a631e1bb755f4ee60111da5cded1191} 
+Game\+Character\+::\+Game\+Character (\begin{DoxyParamCaption}\item[{int}]{game\+Width}{, }\item[{int}]{game\+Length}{, }\item[{int}]{char\+Width}{, }\item[{int}]{char\+Length}{, }\item[{const std\+::string \&}]{item\+Set}{}\end{DoxyParamCaption})}
+
+
+
+Constructor for the \doxylink{class_game_character}{Game\+Character} class. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em game\+Width} & Width of the game window \\
+\hline
+{\em game\+Length} & Length of the game window \\
+\hline
+{\em char\+Width} & Width of the character window \\
+\hline
+{\em char\+Length} & Length of the character window \\
+\hline
+{\em item\+Set} & Path to the item set \\
+\hline
+\end{DoxyParams}
+
+
+\doxysubsection{Member Function Documentation}
+\Hypertarget{class_game_character_a43781b484b77df6d1cb36c54c8f0e676}\index{GameCharacter@{GameCharacter}!attack@{attack}}
+\index{attack@{attack}!GameCharacter@{GameCharacter}}
+\doxysubsubsection{\texorpdfstring{attack()}{attack()}}
+{\footnotesize\ttfamily \label{class_game_character_a43781b484b77df6d1cb36c54c8f0e676} 
+void Game\+Character\+::attack (\begin{DoxyParamCaption}\item[{int}]{targetX}{, }\item[{int}]{targetY}{, }\item[{\mbox{\hyperlink{class_dungeon}{Dungeon}} \&}]{dungeon}{}\end{DoxyParamCaption})}
+
+
+
+Attack an enemy in the dungeon. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em targetX} & X-\/coordinate of the target enemy \\
+\hline
+{\em targetY} & Y-\/coordinate of the target enemy \\
+\hline
+{\em dungeon} & Reference to the dungeon object \\
+\hline
+\end{DoxyParams}
+\Hypertarget{class_game_character_a5f74a77c693594e893a32cdb5ea89506}\index{GameCharacter@{GameCharacter}!canAttack@{canAttack}}
+\index{canAttack@{canAttack}!GameCharacter@{GameCharacter}}
+\doxysubsubsection{\texorpdfstring{canAttack()}{canAttack()}}
+{\footnotesize\ttfamily \label{class_game_character_a5f74a77c693594e893a32cdb5ea89506} 
+bool Game\+Character\+::can\+Attack (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Check if the character can perform an attack. 
+
+\begin{DoxyReturn}{Returns}
+True if the character can attack, otherwise false 
+\end{DoxyReturn}
+\Hypertarget{class_game_character_a578c03d6fd353a557b5c19a89920f5f7}\index{GameCharacter@{GameCharacter}!DisplayInventory@{DisplayInventory}}
+\index{DisplayInventory@{DisplayInventory}!GameCharacter@{GameCharacter}}
+\doxysubsubsection{\texorpdfstring{DisplayInventory()}{DisplayInventory()}}
+{\footnotesize\ttfamily \label{class_game_character_a578c03d6fd353a557b5c19a89920f5f7} 
+void Game\+Character\+::\+Display\+Inventory (\begin{DoxyParamCaption}\item[{sf\+::\+Render\+Window \&}]{window}{}\end{DoxyParamCaption})}
+
+
+
+Display the inventory of the character. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em window} & Reference to the game window \\
+\hline
+\end{DoxyParams}
+\Hypertarget{class_game_character_a22dfd8f009614a829d9c6501a321e29c}\index{GameCharacter@{GameCharacter}!equipItem@{equipItem}}
+\index{equipItem@{equipItem}!GameCharacter@{GameCharacter}}
+\doxysubsubsection{\texorpdfstring{equipItem()}{equipItem()}}
+{\footnotesize\ttfamily \label{class_game_character_a22dfd8f009614a829d9c6501a321e29c} 
+void Game\+Character\+::equip\+Item (\begin{DoxyParamCaption}\item[{std\+::unique\+\_\+ptr$<$ \mbox{\hyperlink{class_item}{Item}} $>$ \&\&}]{item}{}\end{DoxyParamCaption})}
+
+
+
+Equip an item to the character. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em item} & Pointer to the item to be equipped \\
+\hline
+\end{DoxyParams}
+\Hypertarget{class_game_character_a68ef60ad21638c46bddf4247d46e7ca4}\index{GameCharacter@{GameCharacter}!setArmorPoints@{setArmorPoints}}
+\index{setArmorPoints@{setArmorPoints}!GameCharacter@{GameCharacter}}
+\doxysubsubsection{\texorpdfstring{setArmorPoints()}{setArmorPoints()}}
+{\footnotesize\ttfamily \label{class_game_character_a68ef60ad21638c46bddf4247d46e7ca4} 
+void Game\+Character\+::set\+Armor\+Points (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Set the armor points of the character. 
+
+\Hypertarget{class_game_character_acc20ff22327eb0301c8ab2de16eac92e}\index{GameCharacter@{GameCharacter}!setDamage@{setDamage}}
+\index{setDamage@{setDamage}!GameCharacter@{GameCharacter}}
+\doxysubsubsection{\texorpdfstring{setDamage()}{setDamage()}}
+{\footnotesize\ttfamily \label{class_game_character_acc20ff22327eb0301c8ab2de16eac92e} 
+void Game\+Character\+::set\+Damage (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Set the damage of the character. 
+
+\Hypertarget{class_game_character_addc028cacae685ffe03f8c726d322eb2}\index{GameCharacter@{GameCharacter}!setGameSizes@{setGameSizes}}
+\index{setGameSizes@{setGameSizes}!GameCharacter@{GameCharacter}}
+\doxysubsubsection{\texorpdfstring{setGameSizes()}{setGameSizes()}}
+{\footnotesize\ttfamily \label{class_game_character_addc028cacae685ffe03f8c726d322eb2} 
+void Game\+Character\+::set\+Game\+Sizes (\begin{DoxyParamCaption}\item[{int}]{new\+Screen\+Width}{, }\item[{int}]{new\+Screen\+Length}{, }\item[{int}]{new\+Char\+Width}{, }\item[{int}]{new\+Char\+Length}{}\end{DoxyParamCaption})}
+
+
+
+Set the sizes of the game and character windows. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em new\+Screen\+Width} & Width of the game window \\
+\hline
+{\em new\+Screen\+Length} & Length of the game window \\
+\hline
+{\em new\+Char\+Width} & Width of the character window \\
+\hline
+{\em new\+Char\+Length} & Length of the character window \\
+\hline
+\end{DoxyParams}
+\Hypertarget{class_game_character_ab79ee9363b0f610cdce85d2a45bedb62}\index{GameCharacter@{GameCharacter}!setLight@{setLight}}
+\index{setLight@{setLight}!GameCharacter@{GameCharacter}}
+\doxysubsubsection{\texorpdfstring{setLight()}{setLight()}}
+{\footnotesize\ttfamily \label{class_game_character_ab79ee9363b0f610cdce85d2a45bedb62} 
+void Game\+Character\+::set\+Light (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Set the light radius of the character. 
+
+\Hypertarget{class_game_character_abcd8ae032aa9fcc37997f7217ac99b9c}\index{GameCharacter@{GameCharacter}!takeDamage@{takeDamage}}
+\index{takeDamage@{takeDamage}!GameCharacter@{GameCharacter}}
+\doxysubsubsection{\texorpdfstring{takeDamage()}{takeDamage()}}
+{\footnotesize\ttfamily \label{class_game_character_abcd8ae032aa9fcc37997f7217ac99b9c} 
+void Game\+Character\+::take\+Damage (\begin{DoxyParamCaption}\item[{int}]{damage}{}\end{DoxyParamCaption})}
+
+
+
+Take damage from an attack. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em damage} & Amount of damage to take \\
+\hline
+\end{DoxyParams}
+
+
+\doxysubsection{Member Data Documentation}
+\Hypertarget{class_game_character_a153154ec79b5d6216cd970b36176077b}\index{GameCharacter@{GameCharacter}!armor@{armor}}
+\index{armor@{armor}!GameCharacter@{GameCharacter}}
+\doxysubsubsection{\texorpdfstring{armor}{armor}}
+{\footnotesize\ttfamily \label{class_game_character_a153154ec79b5d6216cd970b36176077b} 
+std\+::unique\+\_\+ptr$<$\mbox{\hyperlink{class_item}{Item}}$>$ Game\+Character\+::armor = nullptr}
+
+Pointer to equipped armor item \Hypertarget{class_game_character_a9c3f2bb98432bfdab3c7d553510ae1fd}\index{GameCharacter@{GameCharacter}!armorPoints@{armorPoints}}
+\index{armorPoints@{armorPoints}!GameCharacter@{GameCharacter}}
+\doxysubsubsection{\texorpdfstring{armorPoints}{armorPoints}}
+{\footnotesize\ttfamily \label{class_game_character_a9c3f2bb98432bfdab3c7d553510ae1fd} 
+int Game\+Character\+::armor\+Points = 0}
+
+Armor points of the character \Hypertarget{class_game_character_ac11b6b46b23fce375afca85a4c3a2b7a}\index{GameCharacter@{GameCharacter}!baseArmorPoints@{baseArmorPoints}}
+\index{baseArmorPoints@{baseArmorPoints}!GameCharacter@{GameCharacter}}
+\doxysubsubsection{\texorpdfstring{baseArmorPoints}{baseArmorPoints}}
+{\footnotesize\ttfamily \label{class_game_character_ac11b6b46b23fce375afca85a4c3a2b7a} 
+int Game\+Character\+::base\+Armor\+Points = 20}
+
+Base armor points of the character \Hypertarget{class_game_character_a78374fe8b69a6c8fc8f21c90d1a7c80d}\index{GameCharacter@{GameCharacter}!baseDamage@{baseDamage}}
+\index{baseDamage@{baseDamage}!GameCharacter@{GameCharacter}}
+\doxysubsubsection{\texorpdfstring{baseDamage}{baseDamage}}
+{\footnotesize\ttfamily \label{class_game_character_a78374fe8b69a6c8fc8f21c90d1a7c80d} 
+int Game\+Character\+::base\+Damage = 15}
+
+Base damage of the character \Hypertarget{class_game_character_a675fabbf4de4b7213f83d1af747fe6d9}\index{GameCharacter@{GameCharacter}!baseLight@{baseLight}}
+\index{baseLight@{baseLight}!GameCharacter@{GameCharacter}}
+\doxysubsubsection{\texorpdfstring{baseLight}{baseLight}}
+{\footnotesize\ttfamily \label{class_game_character_a675fabbf4de4b7213f83d1af747fe6d9} 
+float Game\+Character\+::base\+Light = 500}
+
+Base light radius of the character \Hypertarget{class_game_character_ab509b58101e9ca921d43f07791ccfaa1}\index{GameCharacter@{GameCharacter}!damage@{damage}}
+\index{damage@{damage}!GameCharacter@{GameCharacter}}
+\doxysubsubsection{\texorpdfstring{damage}{damage}}
+{\footnotesize\ttfamily \label{class_game_character_ab509b58101e9ca921d43f07791ccfaa1} 
+int Game\+Character\+::damage = \mbox{\hyperlink{class_game_character_a78374fe8b69a6c8fc8f21c90d1a7c80d}{base\+Damage}}}
+
+Current damage of the character \Hypertarget{class_game_character_acc10e872675788ebeb3967b620a96287}\index{GameCharacter@{GameCharacter}!hp@{hp}}
+\index{hp@{hp}!GameCharacter@{GameCharacter}}
+\doxysubsubsection{\texorpdfstring{hp}{hp}}
+{\footnotesize\ttfamily \label{class_game_character_acc10e872675788ebeb3967b620a96287} 
+int Game\+Character\+::hp = 100}
+
+Hit points of the character \Hypertarget{class_game_character_a5b69f855ab019a9740f5694baaf35d30}\index{GameCharacter@{GameCharacter}!lantern@{lantern}}
+\index{lantern@{lantern}!GameCharacter@{GameCharacter}}
+\doxysubsubsection{\texorpdfstring{lantern}{lantern}}
+{\footnotesize\ttfamily \label{class_game_character_a5b69f855ab019a9740f5694baaf35d30} 
+std\+::unique\+\_\+ptr$<$\mbox{\hyperlink{class_item}{Item}}$>$ Game\+Character\+::lantern = nullptr}
+
+Pointer to equipped lantern item \Hypertarget{class_game_character_a2b22e9b55d81c1feab676cdf40f53262}\index{GameCharacter@{GameCharacter}!light@{light}}
+\index{light@{light}!GameCharacter@{GameCharacter}}
+\doxysubsubsection{\texorpdfstring{light}{light}}
+{\footnotesize\ttfamily \label{class_game_character_a2b22e9b55d81c1feab676cdf40f53262} 
+float Game\+Character\+::light = \mbox{\hyperlink{class_game_character_a675fabbf4de4b7213f83d1af747fe6d9}{base\+Light}}}
+
+Current light radius of the character \Hypertarget{class_game_character_a28ac38118209b1b42240c1faad6e809c}\index{GameCharacter@{GameCharacter}!sword@{sword}}
+\index{sword@{sword}!GameCharacter@{GameCharacter}}
+\doxysubsubsection{\texorpdfstring{sword}{sword}}
+{\footnotesize\ttfamily \label{class_game_character_a28ac38118209b1b42240c1faad6e809c} 
+std\+::unique\+\_\+ptr$<$\mbox{\hyperlink{class_item}{Item}}$>$ Game\+Character\+::sword = nullptr}
+
+Pointer to equipped sword item 
+
+The documentation for this class was generated from the following files\+:\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{_game_character_8h}{Game\+Character.\+h}}\item 
+\mbox{\hyperlink{_game_character_8cpp}{Game\+Character.\+cpp}}\end{DoxyCompactItemize}

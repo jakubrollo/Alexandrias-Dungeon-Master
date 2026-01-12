@@ -1,0 +1,252 @@
+\doxysection{Game Class Reference}
+\hypertarget{class_game}{}\label{class_game}\index{Game@{Game}}
+
+
+Represents the core functionality of the game.  
+
+
+
+
+{\ttfamily \#include $<$Game\+Core.\+h$>$}
+
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{class_game_a68d9605983a6ef2e86e980e7fcae50b5}{Game}} (int given\+Level\+Number)
+\begin{DoxyCompactList}\small\item\em Constructor for the \doxylink{class_game}{Game} class. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{class_game_aa1839363167991a6397b30708aa7b5f3}{set\+Window\+Sizes}} (sf\+::\+Render\+Window \&window, int \&smaller\+Boxes\+Length, int \&smaller\+Boxes\+Width, int \&\mbox{\hyperlink{class_game_affc779c6a1198f27738def323acc391b}{game\+Window\+Length}}, int \&\mbox{\hyperlink{class_game_a33fd5cb775a721ae34997b940658efb8}{game\+Window\+Width}})
+\begin{DoxyCompactList}\small\item\em Set the sizes of different elements of the game window. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{class_game_ae37808aba56362a2502c061b135dd0ed}{run}} (sf\+::\+Render\+Window \&window)
+\begin{DoxyCompactList}\small\item\em Run the game loop. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{class_game_ad90480bb8168dde2dec57c28f6f0fa96}{initialize\+Player\+Info}} (const std\+::string \&filename)
+\begin{DoxyCompactList}\small\item\em Initialize player information from a file. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{class_game_ac998886051d7af2c21d2cfe3b0358fc2}{save\+Player\+Attributes}} (const std\+::string \&filename, const \mbox{\hyperlink{class_game_character}{Game\+Character}} \&player)
+\begin{DoxyCompactList}\small\item\em Save player attributes to a file. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{class_game_a9caec483c66322a7ed7d362ee71d1d92}{save\+Player\+Info}} (const std\+::string \&filename, const \mbox{\hyperlink{class_game_character}{Game\+Character}} \&player)
+\begin{DoxyCompactList}\small\item\em Save player information to a file. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{class_game_ab5f75cafa6c87b081c51df675d7d60fa}{load\+Next\+Level}} (sf\+::\+Render\+Window \&window, const \mbox{\hyperlink{class_game_character}{Game\+Character}} \&player)
+\begin{DoxyCompactList}\small\item\em Load the next level of the game. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{class_game_a9eb290c9eb79462658fd97e6adddc8a8}{set\+Level\+Number}} (int given\+Level\+Number)
+\begin{DoxyCompactList}\small\item\em Set the level number of the game. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Public Attributes}
+\begin{DoxyCompactItemize}
+\item 
+int \mbox{\hyperlink{class_game_a50e3dc3e42e377e4b642ea0b04493811}{window\+Length}}
+\item 
+int \mbox{\hyperlink{class_game_a5cc348b64b628b0eadbbe11b7e3d716f}{window\+Width}}
+\item 
+int \mbox{\hyperlink{class_game_a49c24dab99b73db330c58de0fd131b5d}{char\+Info\+Length}}
+\item 
+int \mbox{\hyperlink{class_game_abc7670d0d80f67b7dfe0dbbd151bf23b}{char\+Info\+Width}}
+\item 
+int \mbox{\hyperlink{class_game_affc779c6a1198f27738def323acc391b}{game\+Window\+Length}}
+\item 
+int \mbox{\hyperlink{class_game_a33fd5cb775a721ae34997b940658efb8}{game\+Window\+Width}}
+\item 
+int \mbox{\hyperlink{class_game_ac2c15b1a2f5f8a9095682d4624848d94}{pause\+Selected\+Option}} = 0
+\item 
+bool \mbox{\hyperlink{class_game_a026034417d95688ab99ba2e96e064b7f}{fullscreen}} = false
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Represents the core functionality of the game. 
+
+\doxysubsection{Constructor \& Destructor Documentation}
+\Hypertarget{class_game_a68d9605983a6ef2e86e980e7fcae50b5}\index{Game@{Game}!Game@{Game}}
+\index{Game@{Game}!Game@{Game}}
+\doxysubsubsection{\texorpdfstring{Game()}{Game()}}
+{\footnotesize\ttfamily \label{class_game_a68d9605983a6ef2e86e980e7fcae50b5} 
+Game\+::\+Game (\begin{DoxyParamCaption}\item[{int}]{given\+Level\+Number}{}\end{DoxyParamCaption})}
+
+
+
+Constructor for the \doxylink{class_game}{Game} class. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em given\+Level\+Number} & The level number to start the game with. \\
+\hline
+\end{DoxyParams}
+
+
+\doxysubsection{Member Function Documentation}
+\Hypertarget{class_game_ad90480bb8168dde2dec57c28f6f0fa96}\index{Game@{Game}!initializePlayerInfo@{initializePlayerInfo}}
+\index{initializePlayerInfo@{initializePlayerInfo}!Game@{Game}}
+\doxysubsubsection{\texorpdfstring{initializePlayerInfo()}{initializePlayerInfo()}}
+{\footnotesize\ttfamily \label{class_game_ad90480bb8168dde2dec57c28f6f0fa96} 
+void Game\+::initialize\+Player\+Info (\begin{DoxyParamCaption}\item[{const std\+::string \&}]{filename}{}\end{DoxyParamCaption})}
+
+
+
+Initialize player information from a file. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em filename} & Name of the file containing player information \\
+\hline
+\end{DoxyParams}
+\Hypertarget{class_game_ab5f75cafa6c87b081c51df675d7d60fa}\index{Game@{Game}!loadNextLevel@{loadNextLevel}}
+\index{loadNextLevel@{loadNextLevel}!Game@{Game}}
+\doxysubsubsection{\texorpdfstring{loadNextLevel()}{loadNextLevel()}}
+{\footnotesize\ttfamily \label{class_game_ab5f75cafa6c87b081c51df675d7d60fa} 
+void Game\+::load\+Next\+Level (\begin{DoxyParamCaption}\item[{sf\+::\+Render\+Window \&}]{window}{, }\item[{const \mbox{\hyperlink{class_game_character}{Game\+Character}} \&}]{player}{}\end{DoxyParamCaption})}
+
+
+
+Load the next level of the game. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em window} & Reference to the game window \\
+\hline
+{\em player} & Reference to the game character \\
+\hline
+\end{DoxyParams}
+\Hypertarget{class_game_ae37808aba56362a2502c061b135dd0ed}\index{Game@{Game}!run@{run}}
+\index{run@{run}!Game@{Game}}
+\doxysubsubsection{\texorpdfstring{run()}{run()}}
+{\footnotesize\ttfamily \label{class_game_ae37808aba56362a2502c061b135dd0ed} 
+int Game\+::run (\begin{DoxyParamCaption}\item[{sf\+::\+Render\+Window \&}]{window}{}\end{DoxyParamCaption})}
+
+
+
+Run the game loop. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em window} & Reference to the game window \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Exit code of the game 
+\end{DoxyReturn}
+\Hypertarget{class_game_ac998886051d7af2c21d2cfe3b0358fc2}\index{Game@{Game}!savePlayerAttributes@{savePlayerAttributes}}
+\index{savePlayerAttributes@{savePlayerAttributes}!Game@{Game}}
+\doxysubsubsection{\texorpdfstring{savePlayerAttributes()}{savePlayerAttributes()}}
+{\footnotesize\ttfamily \label{class_game_ac998886051d7af2c21d2cfe3b0358fc2} 
+void Game\+::save\+Player\+Attributes (\begin{DoxyParamCaption}\item[{const std\+::string \&}]{filename}{, }\item[{const \mbox{\hyperlink{class_game_character}{Game\+Character}} \&}]{player}{}\end{DoxyParamCaption})}
+
+
+
+Save player attributes to a file. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em filename} & Name of the file to save player attributes \\
+\hline
+{\em player} & Reference to the game character \\
+\hline
+\end{DoxyParams}
+\Hypertarget{class_game_a9caec483c66322a7ed7d362ee71d1d92}\index{Game@{Game}!savePlayerInfo@{savePlayerInfo}}
+\index{savePlayerInfo@{savePlayerInfo}!Game@{Game}}
+\doxysubsubsection{\texorpdfstring{savePlayerInfo()}{savePlayerInfo()}}
+{\footnotesize\ttfamily \label{class_game_a9caec483c66322a7ed7d362ee71d1d92} 
+void Game\+::save\+Player\+Info (\begin{DoxyParamCaption}\item[{const std\+::string \&}]{filename}{, }\item[{const \mbox{\hyperlink{class_game_character}{Game\+Character}} \&}]{player}{}\end{DoxyParamCaption})}
+
+
+
+Save player information to a file. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em filename} & Name of the file to save player information \\
+\hline
+{\em player} & Reference to the game character \\
+\hline
+\end{DoxyParams}
+\Hypertarget{class_game_a9eb290c9eb79462658fd97e6adddc8a8}\index{Game@{Game}!setLevelNumber@{setLevelNumber}}
+\index{setLevelNumber@{setLevelNumber}!Game@{Game}}
+\doxysubsubsection{\texorpdfstring{setLevelNumber()}{setLevelNumber()}}
+{\footnotesize\ttfamily \label{class_game_a9eb290c9eb79462658fd97e6adddc8a8} 
+void Game\+::set\+Level\+Number (\begin{DoxyParamCaption}\item[{int}]{given\+Level\+Number}{}\end{DoxyParamCaption})}
+
+
+
+Set the level number of the game. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em given\+Level\+Number} & The level number to set \\
+\hline
+\end{DoxyParams}
+\Hypertarget{class_game_aa1839363167991a6397b30708aa7b5f3}\index{Game@{Game}!setWindowSizes@{setWindowSizes}}
+\index{setWindowSizes@{setWindowSizes}!Game@{Game}}
+\doxysubsubsection{\texorpdfstring{setWindowSizes()}{setWindowSizes()}}
+{\footnotesize\ttfamily \label{class_game_aa1839363167991a6397b30708aa7b5f3} 
+void Game\+::set\+Window\+Sizes (\begin{DoxyParamCaption}\item[{sf\+::\+Render\+Window \&}]{window}{, }\item[{int \&}]{smaller\+Boxes\+Length}{, }\item[{int \&}]{smaller\+Boxes\+Width}{, }\item[{int \&}]{game\+Window\+Length}{, }\item[{int \&}]{game\+Window\+Width}{}\end{DoxyParamCaption})}
+
+
+
+Set the sizes of different elements of the game window. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em window} & Reference to the game window \\
+\hline
+{\em smaller\+Boxes\+Length} & Length of smaller boxes \\
+\hline
+{\em smaller\+Boxes\+Width} & Width of smaller boxes \\
+\hline
+{\em game\+Window\+Length} & Length of the game window \\
+\hline
+{\em game\+Window\+Width} & Width of the game window \\
+\hline
+\end{DoxyParams}
+
+
+\doxysubsection{Member Data Documentation}
+\Hypertarget{class_game_a49c24dab99b73db330c58de0fd131b5d}\index{Game@{Game}!charInfoLength@{charInfoLength}}
+\index{charInfoLength@{charInfoLength}!Game@{Game}}
+\doxysubsubsection{\texorpdfstring{charInfoLength}{charInfoLength}}
+{\footnotesize\ttfamily \label{class_game_a49c24dab99b73db330c58de0fd131b5d} 
+int Game\+::char\+Info\+Length}
+
+\Hypertarget{class_game_abc7670d0d80f67b7dfe0dbbd151bf23b}\index{Game@{Game}!charInfoWidth@{charInfoWidth}}
+\index{charInfoWidth@{charInfoWidth}!Game@{Game}}
+\doxysubsubsection{\texorpdfstring{charInfoWidth}{charInfoWidth}}
+{\footnotesize\ttfamily \label{class_game_abc7670d0d80f67b7dfe0dbbd151bf23b} 
+int Game\+::char\+Info\+Width}
+
+\Hypertarget{class_game_a026034417d95688ab99ba2e96e064b7f}\index{Game@{Game}!fullscreen@{fullscreen}}
+\index{fullscreen@{fullscreen}!Game@{Game}}
+\doxysubsubsection{\texorpdfstring{fullscreen}{fullscreen}}
+{\footnotesize\ttfamily \label{class_game_a026034417d95688ab99ba2e96e064b7f} 
+bool Game\+::fullscreen = false}
+
+Flag indicating whether the game is in fullscreen mode \Hypertarget{class_game_affc779c6a1198f27738def323acc391b}\index{Game@{Game}!gameWindowLength@{gameWindowLength}}
+\index{gameWindowLength@{gameWindowLength}!Game@{Game}}
+\doxysubsubsection{\texorpdfstring{gameWindowLength}{gameWindowLength}}
+{\footnotesize\ttfamily \label{class_game_affc779c6a1198f27738def323acc391b} 
+int Game\+::game\+Window\+Length}
+
+\Hypertarget{class_game_a33fd5cb775a721ae34997b940658efb8}\index{Game@{Game}!gameWindowWidth@{gameWindowWidth}}
+\index{gameWindowWidth@{gameWindowWidth}!Game@{Game}}
+\doxysubsubsection{\texorpdfstring{gameWindowWidth}{gameWindowWidth}}
+{\footnotesize\ttfamily \label{class_game_a33fd5cb775a721ae34997b940658efb8} 
+int Game\+::game\+Window\+Width}
+
+Information about game character and game window \Hypertarget{class_game_ac2c15b1a2f5f8a9095682d4624848d94}\index{Game@{Game}!pauseSelectedOption@{pauseSelectedOption}}
+\index{pauseSelectedOption@{pauseSelectedOption}!Game@{Game}}
+\doxysubsubsection{\texorpdfstring{pauseSelectedOption}{pauseSelectedOption}}
+{\footnotesize\ttfamily \label{class_game_ac2c15b1a2f5f8a9095682d4624848d94} 
+int Game\+::pause\+Selected\+Option = 0}
+
+Selected option when the game is paused \Hypertarget{class_game_a50e3dc3e42e377e4b642ea0b04493811}\index{Game@{Game}!windowLength@{windowLength}}
+\index{windowLength@{windowLength}!Game@{Game}}
+\doxysubsubsection{\texorpdfstring{windowLength}{windowLength}}
+{\footnotesize\ttfamily \label{class_game_a50e3dc3e42e377e4b642ea0b04493811} 
+int Game\+::window\+Length}
+
+\Hypertarget{class_game_a5cc348b64b628b0eadbbe11b7e3d716f}\index{Game@{Game}!windowWidth@{windowWidth}}
+\index{windowWidth@{windowWidth}!Game@{Game}}
+\doxysubsubsection{\texorpdfstring{windowWidth}{windowWidth}}
+{\footnotesize\ttfamily \label{class_game_a5cc348b64b628b0eadbbe11b7e3d716f} 
+int Game\+::window\+Width}
+
+Dimensions of the game window 
+
+The documentation for this class was generated from the following files\+:\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{_game_core_8h}{Game\+Core.\+h}}\item 
+\mbox{\hyperlink{_game_core_8cpp}{Game\+Core.\+cpp}}\end{DoxyCompactItemize}

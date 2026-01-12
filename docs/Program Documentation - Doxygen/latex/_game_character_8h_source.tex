@@ -1,0 +1,67 @@
+\doxysection{Game\+Character.\+h}
+\hypertarget{_game_character_8h_source}{}\label{_game_character_8h_source}\mbox{\hyperlink{_game_character_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{preprocessor}{\#ifndef\ GAMECHARACTER\_H}}
+\DoxyCodeLine{00002\ \textcolor{preprocessor}{\#define\ GAMECHARACTER\_H}}
+\DoxyCodeLine{00003\ }
+\DoxyCodeLine{00004\ \textcolor{preprocessor}{\#include\ <iostream>}}
+\DoxyCodeLine{00005\ \textcolor{preprocessor}{\#include\ <SFML/Graphics.hpp>}\ }
+\DoxyCodeLine{00006\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{_dungeon_8h}{Dungeon.h}}"{}}}
+\DoxyCodeLine{00007\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{_item_8h}{Item.h}}"{}}}
+\DoxyCodeLine{00008\ }
+\DoxyCodeLine{00009\ \textcolor{keyword}{class\ }\mbox{\hyperlink{class_dungeon}{Dungeon}};\ \textcolor{comment}{//\ Forward\ declaration}}
+\DoxyCodeLine{00010\ \textcolor{keyword}{class\ }\mbox{\hyperlink{class_game}{Game}};\ \textcolor{comment}{//\ Forward\ declaration}}
+\DoxyCodeLine{00011\ \textcolor{keyword}{class\ }\mbox{\hyperlink{class_enemy}{Enemy}};\ \textcolor{comment}{//\ Forward\ declaration}}
+\DoxyCodeLine{00012\ }
+\DoxyCodeLine{00017\ \textcolor{keyword}{class\ }\mbox{\hyperlink{class_game_character}{GameCharacter}}\ \{}
+\DoxyCodeLine{00018\ \ \ \ \ \textcolor{keyword}{friend}\ \mbox{\hyperlink{class_game}{Game}};\ \textcolor{comment}{//\ Allow\ Game\ class\ to\ access\ private\ members}}
+\DoxyCodeLine{00019\ \ \ \ \ \textcolor{keyword}{friend}\ \mbox{\hyperlink{class_dungeon}{Dungeon}};\ \textcolor{comment}{//\ Allow\ Dungeon\ class\ to\ access\ private\ members}}
+\DoxyCodeLine{00020\ }
+\DoxyCodeLine{00021\ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00022\ \ \ \ \ \textcolor{keywordtype}{int}\ gameWindowWidth\ =\ 1;\ }
+\DoxyCodeLine{00023\ \ \ \ \ \textcolor{keywordtype}{int}\ gameWindowLength\ =\ 1;\ }
+\DoxyCodeLine{00024\ \ \ \ \ \textcolor{keywordtype}{int}\ characterWindowWidth\ =\ 1;\ }
+\DoxyCodeLine{00025\ \ \ \ \ \textcolor{keywordtype}{int}\ characterWindowLength\ =\ 1;\ }
+\DoxyCodeLine{00026\ \ \ \ \ sf::Texture\ i\_tileset;\ }
+\DoxyCodeLine{00027\ \ \ \ \ sf::Texture\ profile\_simple;\ }
+\DoxyCodeLine{00028\ \ \ \ \ sf::Texture\ profile\_helmet;\ }
+\DoxyCodeLine{00030\ \ \ \ \ \textcolor{keywordtype}{int}\ posX\ =\ 3;\ }
+\DoxyCodeLine{00031\ \ \ \ \ \textcolor{keywordtype}{int}\ posY\ =\ 3;\ }
+\DoxyCodeLine{00032\ \ \ \ \ sf::Clock\ attackClock;\ }
+\DoxyCodeLine{00033\ \ \ \ \ sf::Time\ attackCooldown\ =\ sf::seconds(0.5);\ }
+\DoxyCodeLine{00035\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00036\ \ \ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{class_game_character_a78374fe8b69a6c8fc8f21c90d1a7c80d}{baseDamage}}\ =\ 15;\ }
+\DoxyCodeLine{00037\ \ \ \ \ \textcolor{keywordtype}{float}\ \mbox{\hyperlink{class_game_character_a675fabbf4de4b7213f83d1af747fe6d9}{baseLight}}\ =\ 500;\ }
+\DoxyCodeLine{00038\ \ \ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{class_game_character_ac11b6b46b23fce375afca85a4c3a2b7a}{baseArmorPoints}}\ =\ 20;\ }
+\DoxyCodeLine{00040\ \ \ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{class_game_character_acc10e872675788ebeb3967b620a96287}{hp}}\ =\ 100;\ }
+\DoxyCodeLine{00041\ \ \ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{class_game_character_a9c3f2bb98432bfdab3c7d553510ae1fd}{armorPoints}}\ =\ 0;\ }
+\DoxyCodeLine{00042\ \ \ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{class_game_character_ab509b58101e9ca921d43f07791ccfaa1}{damage}}\ =\ \mbox{\hyperlink{class_game_character_a78374fe8b69a6c8fc8f21c90d1a7c80d}{baseDamage}};\ }
+\DoxyCodeLine{00043\ \ \ \ \ \textcolor{keywordtype}{float}\ \mbox{\hyperlink{class_game_character_a2b22e9b55d81c1feab676cdf40f53262}{light}}\ =\ \mbox{\hyperlink{class_game_character_a675fabbf4de4b7213f83d1af747fe6d9}{baseLight}};\ }
+\DoxyCodeLine{00045\ \ \ \ \ std::unique\_ptr<Item>\ \mbox{\hyperlink{class_game_character_a5b69f855ab019a9740f5694baaf35d30}{lantern}}\ =\ \textcolor{keyword}{nullptr};\ }
+\DoxyCodeLine{00046\ \ \ \ \ std::unique\_ptr<Item>\ \mbox{\hyperlink{class_game_character_a153154ec79b5d6216cd970b36176077b}{armor}}\ =\ \textcolor{keyword}{nullptr};\ }
+\DoxyCodeLine{00047\ \ \ \ \ std::unique\_ptr<Item>\ \mbox{\hyperlink{class_game_character_a28ac38118209b1b42240c1faad6e809c}{sword}}\ =\ \textcolor{keyword}{nullptr};\ }
+\DoxyCodeLine{00057\ \ \ \ \ \mbox{\hyperlink{class_game_character_a0a631e1bb755f4ee60111da5cded1191}{GameCharacter}}(\textcolor{keywordtype}{int}\ gameWidth,\ \textcolor{keywordtype}{int}\ gameLength,\ \textcolor{keywordtype}{int}\ charWidth,\ \textcolor{keywordtype}{int}\ charLength,\ \textcolor{keyword}{const}\ std::string\&\ itemSet);}
+\DoxyCodeLine{00058\ }
+\DoxyCodeLine{00063\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_game_character_a22dfd8f009614a829d9c6501a321e29c}{equipItem}}(std::unique\_ptr<Item>\&\&\ item);}
+\DoxyCodeLine{00064\ }
+\DoxyCodeLine{00069\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_game_character_abcd8ae032aa9fcc37997f7217ac99b9c}{takeDamage}}(\textcolor{keywordtype}{int}\ \mbox{\hyperlink{class_game_character_ab509b58101e9ca921d43f07791ccfaa1}{damage}});}
+\DoxyCodeLine{00070\ }
+\DoxyCodeLine{00075\ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{class_game_character_a5f74a77c693594e893a32cdb5ea89506}{canAttack}}();}
+\DoxyCodeLine{00076\ }
+\DoxyCodeLine{00080\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_game_character_a68ef60ad21638c46bddf4247d46e7ca4}{setArmorPoints}}();}
+\DoxyCodeLine{00081\ }
+\DoxyCodeLine{00085\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_game_character_ab79ee9363b0f610cdce85d2a45bedb62}{setLight}}();}
+\DoxyCodeLine{00086\ }
+\DoxyCodeLine{00090\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_game_character_acc20ff22327eb0301c8ab2de16eac92e}{setDamage}}();}
+\DoxyCodeLine{00091\ }
+\DoxyCodeLine{00099\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_game_character_addc028cacae685ffe03f8c726d322eb2}{setGameSizes}}(\textcolor{keywordtype}{int}\ newScreenWidth,\ \textcolor{keywordtype}{int}\ newScreenLength,\ \textcolor{keywordtype}{int}\ newCharWidth,\ \textcolor{keywordtype}{int}\ newCharLength);}
+\DoxyCodeLine{00100\ }
+\DoxyCodeLine{00107\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_game_character_a43781b484b77df6d1cb36c54c8f0e676}{attack}}(\textcolor{keywordtype}{int}\ targetX,\ \textcolor{keywordtype}{int}\ targetY,\ \mbox{\hyperlink{class_dungeon}{Dungeon}}\&\ dungeon);}
+\DoxyCodeLine{00108\ }
+\DoxyCodeLine{00113\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_game_character_a578c03d6fd353a557b5c19a89920f5f7}{DisplayInventory}}(sf::RenderWindow\&\ window);}
+\DoxyCodeLine{00114\ }
+\DoxyCodeLine{00115\ \};}
+\DoxyCodeLine{00116\ }
+\DoxyCodeLine{00117\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//\ GAMECHARACTER\_H}}
+
+\end{DoxyCode}

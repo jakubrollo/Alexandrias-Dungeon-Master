@@ -1,0 +1,117 @@
+\doxysection{Node Struct Reference}
+\hypertarget{struct_node}{}\label{struct_node}\index{Node@{Node}}
+
+
+Represents a node in the A\texorpdfstring{$\ast$}{*} algorithm.  
+
+
+
+
+{\ttfamily \#include $<$Astar.\+h$>$}
+
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{struct_node_a4fc8bc6b7ca7ac3730aa42737d699d29}{Node}} (int \+\_\+x, int \+\_\+y, int \+\_\+g, int \+\_\+h)
+\begin{DoxyCompactList}\small\item\em Constructor for the \doxylink{struct_node}{Node} struct. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{struct_node_acbf4c424e4e58ae45491583204bd80ce}{operator$<$}} (const \mbox{\hyperlink{struct_node}{Node}} \&other) const
+\begin{DoxyCompactList}\small\item\em Overloading comparison operator for priority queue. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Public Attributes}
+\begin{DoxyCompactItemize}
+\item 
+int \mbox{\hyperlink{struct_node_aff1029a518bdc2651007b8856f958364}{x}}
+\item 
+int \mbox{\hyperlink{struct_node_aa3e5b5240023b4528ae85057b3324202}{y}}
+\item 
+int \mbox{\hyperlink{struct_node_a0b249888eacdec6c623ec8c58b230c48}{g}}
+\item 
+int \mbox{\hyperlink{struct_node_afb5a7ac7536a9e09488bb685420cd78a}{h}}
+\item 
+int \mbox{\hyperlink{struct_node_a32fbe9e0f4fc9e9d1845ce808738d7ab}{f}}
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Represents a node in the A\texorpdfstring{$\ast$}{*} algorithm. 
+
+\doxysubsection{Constructor \& Destructor Documentation}
+\Hypertarget{struct_node_a4fc8bc6b7ca7ac3730aa42737d699d29}\index{Node@{Node}!Node@{Node}}
+\index{Node@{Node}!Node@{Node}}
+\doxysubsubsection{\texorpdfstring{Node()}{Node()}}
+{\footnotesize\ttfamily \label{struct_node_a4fc8bc6b7ca7ac3730aa42737d699d29} 
+Node\+::\+Node (\begin{DoxyParamCaption}\item[{int}]{\+\_\+x}{, }\item[{int}]{\+\_\+y}{, }\item[{int}]{\+\_\+g}{, }\item[{int}]{\+\_\+h}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Constructor for the \doxylink{struct_node}{Node} struct. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em \+\_\+x} & X-\/coordinate \\
+\hline
+{\em \+\_\+y} & Y-\/coordinate \\
+\hline
+{\em \+\_\+g} & Cost from start \\
+\hline
+{\em \+\_\+h} & Heuristic cost to goal \\
+\hline
+\end{DoxyParams}
+
+
+\doxysubsection{Member Function Documentation}
+\Hypertarget{struct_node_acbf4c424e4e58ae45491583204bd80ce}\index{Node@{Node}!operator$<$@{operator$<$}}
+\index{operator$<$@{operator$<$}!Node@{Node}}
+\doxysubsubsection{\texorpdfstring{operator$<$()}{operator<()}}
+{\footnotesize\ttfamily \label{struct_node_acbf4c424e4e58ae45491583204bd80ce} 
+bool Node\+::operator$<$ (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{struct_node}{Node}} \&}]{other}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Overloading comparison operator for priority queue. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em other} & Another \doxylink{struct_node}{Node} to compare with \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+True if the current node\textquotesingle{}s total estimated cost is greater than the other node\textquotesingle{}s 
+\end{DoxyReturn}
+\texorpdfstring{$<$}{<} For min heap
+
+\doxysubsection{Member Data Documentation}
+\Hypertarget{struct_node_a32fbe9e0f4fc9e9d1845ce808738d7ab}\index{Node@{Node}!f@{f}}
+\index{f@{f}!Node@{Node}}
+\doxysubsubsection{\texorpdfstring{f}{f}}
+{\footnotesize\ttfamily \label{struct_node_a32fbe9e0f4fc9e9d1845ce808738d7ab} 
+int Node\+::f}
+
+Total estimated cost \Hypertarget{struct_node_a0b249888eacdec6c623ec8c58b230c48}\index{Node@{Node}!g@{g}}
+\index{g@{g}!Node@{Node}}
+\doxysubsubsection{\texorpdfstring{g}{g}}
+{\footnotesize\ttfamily \label{struct_node_a0b249888eacdec6c623ec8c58b230c48} 
+int Node\+::g}
+
+Cost from start \Hypertarget{struct_node_afb5a7ac7536a9e09488bb685420cd78a}\index{Node@{Node}!h@{h}}
+\index{h@{h}!Node@{Node}}
+\doxysubsubsection{\texorpdfstring{h}{h}}
+{\footnotesize\ttfamily \label{struct_node_afb5a7ac7536a9e09488bb685420cd78a} 
+int Node\+::h}
+
+Heuristic cost to goal \Hypertarget{struct_node_aff1029a518bdc2651007b8856f958364}\index{Node@{Node}!x@{x}}
+\index{x@{x}!Node@{Node}}
+\doxysubsubsection{\texorpdfstring{x}{x}}
+{\footnotesize\ttfamily \label{struct_node_aff1029a518bdc2651007b8856f958364} 
+int Node\+::x}
+
+\Hypertarget{struct_node_aa3e5b5240023b4528ae85057b3324202}\index{Node@{Node}!y@{y}}
+\index{y@{y}!Node@{Node}}
+\doxysubsubsection{\texorpdfstring{y}{y}}
+{\footnotesize\ttfamily \label{struct_node_aa3e5b5240023b4528ae85057b3324202} 
+int Node\+::y}
+
+Coordinates 
+
+The documentation for this struct was generated from the following file\+:\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{_astar_8h}{Astar.\+h}}\end{DoxyCompactItemize}

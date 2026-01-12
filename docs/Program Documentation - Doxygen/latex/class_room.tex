@@ -1,0 +1,185 @@
+\doxysection{Room Class Reference}
+\hypertarget{class_room}{}\label{class_room}\index{Room@{Room}}
+
+
+Represents a room in the dungeon.  
+
+
+
+
+{\ttfamily \#include $<$Dungeon\+Generator.\+h$>$}
+
+Inheritance diagram for Room\+:\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[height=2.000000cm]{class_room}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{class_room_ab5c6574cec86bb5231873c8cf4da8901}{Room}} (int \mbox{\hyperlink{class_room_ac50e557ee1fdae28865490fe382e8844}{startX}}, int \mbox{\hyperlink{class_room_a057a0d675924783103175abf15496080}{startY}}, int \mbox{\hyperlink{class_room_aff38cc2c64cb82e33d3123063ac86ab3}{endX}}, int \mbox{\hyperlink{class_room_a5f66ceb2aa93a674a4aa12e5cc03ef95}{endY}})
+\begin{DoxyCompactList}\small\item\em Constructor for the \doxylink{class_room}{Room} class. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{class_room_ac2474f80787ca6452202fbee751e50c8}{Get\+Left}} () const
+\item 
+int \mbox{\hyperlink{class_room_a4a74755751c67ee5429a26abd8cd46db}{Get\+Right}} () const
+\item 
+int \mbox{\hyperlink{class_room_acef442ad3fbc894e90674d0cf50fcb18}{Get\+Top}} () const
+\item 
+int \mbox{\hyperlink{class_room_a1d29822a3b024f24be5b9a9ea0b2f581}{Get\+Bottom}} () const
+\item 
+virtual void \mbox{\hyperlink{class_room_aceaabb728e0ac708556cfa1e095098ba}{Draw}} (std\+::vector$<$ std\+::vector$<$ int $>$ $>$ \&map)
+\begin{DoxyCompactList}\small\item\em Draw the room on the map. \end{DoxyCompactList}\item 
+virtual void \mbox{\hyperlink{class_room_aef4b7e9f5a70f2bf711b02370c48ae3e}{Add\+Enemy}} (std\+::vector$<$ std\+::vector$<$ int $>$ $>$ \&map)
+\begin{DoxyCompactList}\small\item\em Add enemies to the room. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Protected Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+int \mbox{\hyperlink{class_room_a2312578123bf62f376b42297d08f87a2}{Get\+Width}} () const
+\item 
+int \mbox{\hyperlink{class_room_a8b58bd01ee826e8cba53d9af6fe317e8}{Get\+Height}} () const
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Protected Attributes}
+\begin{DoxyCompactItemize}
+\item 
+int \mbox{\hyperlink{class_room_ac50e557ee1fdae28865490fe382e8844}{startX}}
+\item 
+int \mbox{\hyperlink{class_room_aff38cc2c64cb82e33d3123063ac86ab3}{endX}}
+\item 
+int \mbox{\hyperlink{class_room_a057a0d675924783103175abf15496080}{startY}}
+\item 
+int \mbox{\hyperlink{class_room_a5f66ceb2aa93a674a4aa12e5cc03ef95}{endY}}
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Represents a room in the dungeon. 
+
+\doxysubsection{Constructor \& Destructor Documentation}
+\Hypertarget{class_room_ab5c6574cec86bb5231873c8cf4da8901}\index{Room@{Room}!Room@{Room}}
+\index{Room@{Room}!Room@{Room}}
+\doxysubsubsection{\texorpdfstring{Room()}{Room()}}
+{\footnotesize\ttfamily \label{class_room_ab5c6574cec86bb5231873c8cf4da8901} 
+Room\+::\+Room (\begin{DoxyParamCaption}\item[{int}]{startX}{, }\item[{int}]{startY}{, }\item[{int}]{endX}{, }\item[{int}]{endY}{}\end{DoxyParamCaption})}
+
+
+
+Constructor for the \doxylink{class_room}{Room} class. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em startX} & Starting X-\/coordinate of the room \\
+\hline
+{\em startY} & Starting Y-\/coordinate of the room \\
+\hline
+{\em endX} & Ending X-\/coordinate of the room \\
+\hline
+{\em endY} & Ending Y-\/coordinate of the room \\
+\hline
+\end{DoxyParams}
+
+
+\doxysubsection{Member Function Documentation}
+\Hypertarget{class_room_aef4b7e9f5a70f2bf711b02370c48ae3e}\index{Room@{Room}!AddEnemy@{AddEnemy}}
+\index{AddEnemy@{AddEnemy}!Room@{Room}}
+\doxysubsubsection{\texorpdfstring{AddEnemy()}{AddEnemy()}}
+{\footnotesize\ttfamily \label{class_room_aef4b7e9f5a70f2bf711b02370c48ae3e} 
+void Room\+::\+Add\+Enemy (\begin{DoxyParamCaption}\item[{std\+::vector$<$ std\+::vector$<$ int $>$ $>$ \&}]{map}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [virtual]}}
+
+
+
+Add enemies to the room. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em map} & Reference to the map matrix \\
+\hline
+\end{DoxyParams}
+\Hypertarget{class_room_aceaabb728e0ac708556cfa1e095098ba}\index{Room@{Room}!Draw@{Draw}}
+\index{Draw@{Draw}!Room@{Room}}
+\doxysubsubsection{\texorpdfstring{Draw()}{Draw()}}
+{\footnotesize\ttfamily \label{class_room_aceaabb728e0ac708556cfa1e095098ba} 
+void Room\+::\+Draw (\begin{DoxyParamCaption}\item[{std\+::vector$<$ std\+::vector$<$ int $>$ $>$ \&}]{map}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [virtual]}}
+
+
+
+Draw the room on the map. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em map} & Reference to the map matrix \\
+\hline
+\end{DoxyParams}
+
+
+Reimplemented in \mbox{\hyperlink{class_binary_room_a3316d5a06ba6c2a84d53b7b879d0f8bc}{Binary\+Room}}.
+
+\Hypertarget{class_room_a1d29822a3b024f24be5b9a9ea0b2f581}\index{Room@{Room}!GetBottom@{GetBottom}}
+\index{GetBottom@{GetBottom}!Room@{Room}}
+\doxysubsubsection{\texorpdfstring{GetBottom()}{GetBottom()}}
+{\footnotesize\ttfamily \label{class_room_a1d29822a3b024f24be5b9a9ea0b2f581} 
+int Room\+::\+Get\+Bottom (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const}
+
+Get the bottom boundary of the room \Hypertarget{class_room_a8b58bd01ee826e8cba53d9af6fe317e8}\index{Room@{Room}!GetHeight@{GetHeight}}
+\index{GetHeight@{GetHeight}!Room@{Room}}
+\doxysubsubsection{\texorpdfstring{GetHeight()}{GetHeight()}}
+{\footnotesize\ttfamily \label{class_room_a8b58bd01ee826e8cba53d9af6fe317e8} 
+int Room\+::\+Get\+Height (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [protected]}}
+
+Get the height of the room \Hypertarget{class_room_ac2474f80787ca6452202fbee751e50c8}\index{Room@{Room}!GetLeft@{GetLeft}}
+\index{GetLeft@{GetLeft}!Room@{Room}}
+\doxysubsubsection{\texorpdfstring{GetLeft()}{GetLeft()}}
+{\footnotesize\ttfamily \label{class_room_ac2474f80787ca6452202fbee751e50c8} 
+int Room\+::\+Get\+Left (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const}
+
+Get the left boundary of the room \Hypertarget{class_room_a4a74755751c67ee5429a26abd8cd46db}\index{Room@{Room}!GetRight@{GetRight}}
+\index{GetRight@{GetRight}!Room@{Room}}
+\doxysubsubsection{\texorpdfstring{GetRight()}{GetRight()}}
+{\footnotesize\ttfamily \label{class_room_a4a74755751c67ee5429a26abd8cd46db} 
+int Room\+::\+Get\+Right (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const}
+
+Get the right boundary of the room \Hypertarget{class_room_acef442ad3fbc894e90674d0cf50fcb18}\index{Room@{Room}!GetTop@{GetTop}}
+\index{GetTop@{GetTop}!Room@{Room}}
+\doxysubsubsection{\texorpdfstring{GetTop()}{GetTop()}}
+{\footnotesize\ttfamily \label{class_room_acef442ad3fbc894e90674d0cf50fcb18} 
+int Room\+::\+Get\+Top (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const}
+
+Get the top boundary of the room \Hypertarget{class_room_a2312578123bf62f376b42297d08f87a2}\index{Room@{Room}!GetWidth@{GetWidth}}
+\index{GetWidth@{GetWidth}!Room@{Room}}
+\doxysubsubsection{\texorpdfstring{GetWidth()}{GetWidth()}}
+{\footnotesize\ttfamily \label{class_room_a2312578123bf62f376b42297d08f87a2} 
+int Room\+::\+Get\+Width (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [protected]}}
+
+Get the width of the room 
+
+\doxysubsection{Member Data Documentation}
+\Hypertarget{class_room_aff38cc2c64cb82e33d3123063ac86ab3}\index{Room@{Room}!endX@{endX}}
+\index{endX@{endX}!Room@{Room}}
+\doxysubsubsection{\texorpdfstring{endX}{endX}}
+{\footnotesize\ttfamily \label{class_room_aff38cc2c64cb82e33d3123063ac86ab3} 
+int Room\+::endX\hspace{0.3cm}{\ttfamily [protected]}}
+
+\Hypertarget{class_room_a5f66ceb2aa93a674a4aa12e5cc03ef95}\index{Room@{Room}!endY@{endY}}
+\index{endY@{endY}!Room@{Room}}
+\doxysubsubsection{\texorpdfstring{endY}{endY}}
+{\footnotesize\ttfamily \label{class_room_a5f66ceb2aa93a674a4aa12e5cc03ef95} 
+int Room\+::endY\hspace{0.3cm}{\ttfamily [protected]}}
+
+Coordinates of the room \Hypertarget{class_room_ac50e557ee1fdae28865490fe382e8844}\index{Room@{Room}!startX@{startX}}
+\index{startX@{startX}!Room@{Room}}
+\doxysubsubsection{\texorpdfstring{startX}{startX}}
+{\footnotesize\ttfamily \label{class_room_ac50e557ee1fdae28865490fe382e8844} 
+int Room\+::startX\hspace{0.3cm}{\ttfamily [protected]}}
+
+\Hypertarget{class_room_a057a0d675924783103175abf15496080}\index{Room@{Room}!startY@{startY}}
+\index{startY@{startY}!Room@{Room}}
+\doxysubsubsection{\texorpdfstring{startY}{startY}}
+{\footnotesize\ttfamily \label{class_room_a057a0d675924783103175abf15496080} 
+int Room\+::startY\hspace{0.3cm}{\ttfamily [protected]}}
+
+
+
+The documentation for this class was generated from the following files\+:\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{_dungeon_generator_8h}{Dungeon\+Generator.\+h}}\item 
+\mbox{\hyperlink{_dungeon_generator_8cpp}{Dungeon\+Generator.\+cpp}}\end{DoxyCompactItemize}

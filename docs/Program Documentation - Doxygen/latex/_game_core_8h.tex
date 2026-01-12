@@ -1,0 +1,45 @@
+\doxysection{Game\+Core.\+h File Reference}
+\hypertarget{_game_core_8h}{}\label{_game_core_8h}\index{GameCore.h@{GameCore.h}}
+{\ttfamily \#include "{}Constants.\+h"{}}\newline
+{\ttfamily \#include $<$atomic$>$}\newline
+{\ttfamily \#include $<$thread$>$}\newline
+{\ttfamily \#include $<$chrono$>$}\newline
+{\ttfamily \#include $<$string$>$}\newline
+{\ttfamily \#include $<$SFML/\+Graphics.\+hpp$>$}\newline
+{\ttfamily \#include "{}Dungeon.\+h"{}}\newline
+{\ttfamily \#include "{}Dungeon\+Generator.\+h"{}}\newline
+\doxysubsubsection*{Classes}
+\begin{DoxyCompactItemize}
+\item 
+class \mbox{\hyperlink{class_game}{Game}}
+\begin{DoxyCompactList}\small\item\em Represents the core functionality of the game. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Enumerations}
+\begin{DoxyCompactItemize}
+\item 
+enum class \mbox{\hyperlink{_game_core_8h_a7899b65f1ea0f655e4bbf8d2a5714285}{Game\+State}} \{ \mbox{\hyperlink{_game_core_8h_a7899b65f1ea0f655e4bbf8d2a5714285ac9dbb2b7c84159b632d71e512eba8428}{Playing}}
+, \mbox{\hyperlink{_game_core_8h_a7899b65f1ea0f655e4bbf8d2a5714285ae99180abf47a8b3a856e0bcb2656990a}{Paused}}
+ \}
+\begin{DoxyCompactList}\small\item\em Enum representing the various states of the game. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Enumeration Type Documentation}
+\Hypertarget{_game_core_8h_a7899b65f1ea0f655e4bbf8d2a5714285}\index{GameCore.h@{GameCore.h}!GameState@{GameState}}
+\index{GameState@{GameState}!GameCore.h@{GameCore.h}}
+\doxysubsubsection{\texorpdfstring{GameState}{GameState}}
+{\footnotesize\ttfamily \label{_game_core_8h_a7899b65f1ea0f655e4bbf8d2a5714285} 
+enum class \mbox{\hyperlink{_game_core_8h_a7899b65f1ea0f655e4bbf8d2a5714285}{Game\+State}}\hspace{0.3cm}{\ttfamily [strong]}}
+
+
+
+Enum representing the various states of the game. 
+
+\begin{DoxyEnumFields}{Enumerator}
+\raisebox{\heightof{T}}[0pt][0pt]{\index{Playing@{Playing}!GameCore.h@{GameCore.h}}\index{GameCore.h@{GameCore.h}!Playing@{Playing}}}\Hypertarget{_game_core_8h_a7899b65f1ea0f655e4bbf8d2a5714285ac9dbb2b7c84159b632d71e512eba8428}\label{_game_core_8h_a7899b65f1ea0f655e4bbf8d2a5714285} 
+Playing&\doxylink{class_game}{Game} is currently playing \\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{Paused@{Paused}!GameCore.h@{GameCore.h}}\index{GameCore.h@{GameCore.h}!Paused@{Paused}}}\Hypertarget{_game_core_8h_a7899b65f1ea0f655e4bbf8d2a5714285ae99180abf47a8b3a856e0bcb2656990a}\label{_game_core_8h_a7899b65f1ea0f655e4bbf8d2a5714285} 
+Paused&\doxylink{class_game}{Game} is paused \\
+\hline
+
+\end{DoxyEnumFields}

@@ -1,0 +1,90 @@
+\doxysection{Dungeon\+Generator.\+h}
+\hypertarget{_dungeon_generator_8h_source}{}\label{_dungeon_generator_8h_source}\mbox{\hyperlink{_dungeon_generator_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{preprocessor}{\#pragma\ once}}
+\DoxyCodeLine{00002\ }
+\DoxyCodeLine{00003\ \textcolor{preprocessor}{\#include\ <iostream>}}
+\DoxyCodeLine{00004\ \textcolor{preprocessor}{\#include\ <vector>}}
+\DoxyCodeLine{00005\ \textcolor{preprocessor}{\#include\ <algorithm>}}
+\DoxyCodeLine{00006\ \textcolor{preprocessor}{\#include\ <cstdlib>}\ \textcolor{comment}{//\ For\ rand()\ and\ srand()}}
+\DoxyCodeLine{00007\ \textcolor{preprocessor}{\#include\ <ctime>}\ \ \ \textcolor{comment}{//\ For\ time()}}
+\DoxyCodeLine{00008\ \textcolor{preprocessor}{\#include\ <fstream>}}
+\DoxyCodeLine{00009\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{_dungeon_8h}{Dungeon.h}}"{}}}
+\DoxyCodeLine{00010\ }
+\DoxyCodeLine{00015\ \textcolor{keyword}{class\ }\mbox{\hyperlink{class_room}{Room}}\ \{}
+\DoxyCodeLine{00016\ \textcolor{keyword}{protected}:}
+\DoxyCodeLine{00017\ \ \ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{class_room_ac50e557ee1fdae28865490fe382e8844}{startX}},\ \mbox{\hyperlink{class_room_aff38cc2c64cb82e33d3123063ac86ab3}{endX}},\ \mbox{\hyperlink{class_room_a057a0d675924783103175abf15496080}{startY}},\ \mbox{\hyperlink{class_room_a5f66ceb2aa93a674a4aa12e5cc03ef95}{endY}};\ }
+\DoxyCodeLine{00019\ \ \ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{class_room_a2312578123bf62f376b42297d08f87a2}{GetWidth}}()\ \textcolor{keyword}{const};\ }
+\DoxyCodeLine{00020\ \ \ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{class_room_a8b58bd01ee826e8cba53d9af6fe317e8}{GetHeight}}()\ \textcolor{keyword}{const};\ }
+\DoxyCodeLine{00022\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00030\ \ \ \ \ \mbox{\hyperlink{class_room_ab5c6574cec86bb5231873c8cf4da8901}{Room}}(\textcolor{keywordtype}{int}\ \mbox{\hyperlink{class_room_ac50e557ee1fdae28865490fe382e8844}{startX}},\ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{class_room_a057a0d675924783103175abf15496080}{startY}},\ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{class_room_aff38cc2c64cb82e33d3123063ac86ab3}{endX}},\ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{class_room_a5f66ceb2aa93a674a4aa12e5cc03ef95}{endY}});}
+\DoxyCodeLine{00031\ }
+\DoxyCodeLine{00032\ \ \ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{class_room_ac2474f80787ca6452202fbee751e50c8}{GetLeft}}()\ \textcolor{keyword}{const};\ }
+\DoxyCodeLine{00033\ \ \ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{class_room_a4a74755751c67ee5429a26abd8cd46db}{GetRight}}()\ \textcolor{keyword}{const};\ }
+\DoxyCodeLine{00034\ \ \ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{class_room_acef442ad3fbc894e90674d0cf50fcb18}{GetTop}}()\ \textcolor{keyword}{const};\ }
+\DoxyCodeLine{00035\ \ \ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{class_room_a1d29822a3b024f24be5b9a9ea0b2f581}{GetBottom}}()\ \textcolor{keyword}{const};\ }
+\DoxyCodeLine{00041\ \ \ \ \ \textcolor{keyword}{virtual}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_room_aceaabb728e0ac708556cfa1e095098ba}{Draw}}(std::vector<std::vector<int>>\&\ map);}
+\DoxyCodeLine{00042\ }
+\DoxyCodeLine{00047\ \ \ \ \ \textcolor{keyword}{virtual}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_room_aef4b7e9f5a70f2bf711b02370c48ae3e}{AddEnemy}}(std::vector<std::vector<int>>\&\ map);}
+\DoxyCodeLine{00048\ \};}
+\DoxyCodeLine{00049\ }
+\DoxyCodeLine{00054\ \textcolor{keyword}{class\ }\mbox{\hyperlink{class_binary_room}{BinaryRoom}}\ :\ \textcolor{keyword}{public}\ \mbox{\hyperlink{class_room}{Room}}\ \{}
+\DoxyCodeLine{00055\ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00056\ \ \ \ \ \textcolor{keyword}{static}\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{int}\ minWidth;\ }
+\DoxyCodeLine{00057\ \ \ \ \ \textcolor{keyword}{static}\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{int}\ maxWidth;\ }
+\DoxyCodeLine{00058\ \ \ \ \ \textcolor{keyword}{static}\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{int}\ minHeight;\ }
+\DoxyCodeLine{00059\ \ \ \ \ \textcolor{keyword}{static}\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{int}\ maxHeight;\ }
+\DoxyCodeLine{00061\ \ \ \ \ \textcolor{keyword}{static}\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{int}\ trimTiles;\ }
+\DoxyCodeLine{00062\ \ \ \ \ \textcolor{keyword}{static}\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{int}\ corridorMargin;\ }
+\DoxyCodeLine{00063\ \ \ \ \ \textcolor{keyword}{static}\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{int}\ minCorridorThickness;\ }
+\DoxyCodeLine{00064\ \ \ \ \ \textcolor{keyword}{static}\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{int}\ maxCorridorThickness;\ }
+\DoxyCodeLine{00066\ \ \ \ \ \textcolor{keywordtype}{bool}\ horizontalSplit;\ }
+\DoxyCodeLine{00067\ \ \ \ \ \textcolor{keywordtype}{bool}\ verticalSplit;\ }
+\DoxyCodeLine{00069\ \ \ \ \ \mbox{\hyperlink{class_binary_room}{BinaryRoom}}*\ firstRoom;\ }
+\DoxyCodeLine{00070\ \ \ \ \ \mbox{\hyperlink{class_binary_room}{BinaryRoom}}*\ secondRoom;\ }
+\DoxyCodeLine{00072\ \ \ \ \ \textcolor{keywordtype}{void}\ VerticalSplit();\ }
+\DoxyCodeLine{00073\ \ \ \ \ \textcolor{keywordtype}{void}\ HorizontalSplit();\ }
+\DoxyCodeLine{00075\ \ \ \ \ std::vector<int>\ GetRightConnections();\ }
+\DoxyCodeLine{00076\ \ \ \ \ std::vector<int>\ GetTopConnections();\ }
+\DoxyCodeLine{00077\ \ \ \ \ std::vector<int>\ GetLeftConnections();\ }
+\DoxyCodeLine{00078\ \ \ \ \ std::vector<int>\ GetBottomConnections();\ }
+\DoxyCodeLine{00079\ \ \ \ \ std::vector<std::pair<int,\ int>>\ GetIntersectionGroups(\textcolor{keyword}{const}\ std::vector<int>\&\ points);\ }
+\DoxyCodeLine{00080\ \ \ \ \ \textcolor{keywordtype}{void}\ CreateCorridor(\textcolor{keywordtype}{int}\ \mbox{\hyperlink{class_room_ac50e557ee1fdae28865490fe382e8844}{startX}},\ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{class_room_a057a0d675924783103175abf15496080}{startY}},\ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{class_room_aff38cc2c64cb82e33d3123063ac86ab3}{endX}},\ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{class_room_a5f66ceb2aa93a674a4aa12e5cc03ef95}{endY}},\ std::vector<std::vector<int>>\&\ map);\ }
+\DoxyCodeLine{00082\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00090\ \ \ \ \ \mbox{\hyperlink{class_binary_room_a8945bd1a763ae4a784b9454748bc9012}{BinaryRoom}}(\textcolor{keywordtype}{int}\ left,\ \textcolor{keywordtype}{int}\ right,\ \textcolor{keywordtype}{int}\ top,\ \textcolor{keywordtype}{int}\ bottom);}
+\DoxyCodeLine{00091\ }
+\DoxyCodeLine{00092\ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{class_binary_room_acdad6043e2a89a0cfe91678073440d18}{IsLeaf}}()\ \textcolor{keyword}{const};\ }
+\DoxyCodeLine{00093\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_binary_room_adecb8e7804d6ed060c4a991ee9be246f}{Split}}();\ }
+\DoxyCodeLine{00094\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_binary_room_a3316d5a06ba6c2a84d53b7b879d0f8bc}{Draw}}(std::vector<std::vector<int>>\&\ map)\ \textcolor{keyword}{override};\ }
+\DoxyCodeLine{00095\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_binary_room_a1108459efd780e1d744ea9df6a2b36ab}{Trim}}();\ }
+\DoxyCodeLine{00096\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_binary_room_aa4494c38ed189dd24ea3f31febe9f091}{AddCorridors}}(std::vector<std::vector<int>>\&\ map);\ }
+\DoxyCodeLine{00097\ \};}
+\DoxyCodeLine{00098\ }
+\DoxyCodeLine{00103\ \textcolor{keyword}{class\ }\mbox{\hyperlink{class_dungeon_generator}{DungeonGenerator}}\ \{}
+\DoxyCodeLine{00104\ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00109\ \ \ \ \ \textcolor{keyword}{struct\ }Node\ \{}
+\DoxyCodeLine{00110\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{int}\ x,\ y,\ g,\ h;\ }
+\DoxyCodeLine{00111\ \ \ \ \ \ \ \ \ Node(\textcolor{keywordtype}{int}\ x,\ \textcolor{keywordtype}{int}\ y,\ \textcolor{keywordtype}{int}\ g,\ \textcolor{keywordtype}{int}\ h)\ :\ x(x),\ y(y),\ g(g),\ h(h)\ \{\}\ }
+\DoxyCodeLine{00112\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{bool}\ operator<(\textcolor{keyword}{const}\ Node\&\ other)\textcolor{keyword}{\ const\ }\{}
+\DoxyCodeLine{00113\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ g\ +\ h\ >\ other.g\ +\ other.h;\ }
+\DoxyCodeLine{00114\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00115\ \ \ \ \ \};}
+\DoxyCodeLine{00116\ }
+\DoxyCodeLine{00117\ \ \ \ \ \textcolor{keywordtype}{int}\ roomSize;\ }
+\DoxyCodeLine{00118\ \ \ \ \ std::vector<std::vector<int>>\ map;\ }
+\DoxyCodeLine{00120\ \ \ \ \ std::pair<std::pair<int,\ int>,\ std::pair<int,\ int>>\ findFarthestOnes();\ }
+\DoxyCodeLine{00121\ \ \ \ \ \textcolor{keywordtype}{bool}\ isSurroundedByOnes(\textcolor{keywordtype}{int}\ x,\ \textcolor{keywordtype}{int}\ y)\ \textcolor{keyword}{const};\ }
+\DoxyCodeLine{00122\ \ \ \ \ \textcolor{keywordtype}{size\_t}\ calculateDistance(\textcolor{keywordtype}{int}\ i,\ \textcolor{keywordtype}{int}\ j,\ \textcolor{keywordtype}{int}\ x,\ \textcolor{keywordtype}{int}\ y)\ \textcolor{keyword}{const};\ }
+\DoxyCodeLine{00123\ \ \ \ \ \textcolor{keywordtype}{int}\ heuristic(\textcolor{keywordtype}{int}\ x,\ \textcolor{keywordtype}{int}\ y,\ \textcolor{keywordtype}{int}\ goal\_x,\ \textcolor{keywordtype}{int}\ goal\_y)\ \textcolor{keyword}{const};\ }
+\DoxyCodeLine{00124\ \ \ \ \ std::vector<Node>\ getNeighbors(\textcolor{keyword}{const}\ Node\&\ node,\ \textcolor{keywordtype}{int}\ goal\_x,\ \textcolor{keywordtype}{int}\ goal\_y)\ \textcolor{keyword}{const};\ }
+\DoxyCodeLine{00125\ \ \ \ \ std::vector<std::pair<int,\ int>>\ findPath(\textcolor{keywordtype}{int}\ start\_x,\ \textcolor{keywordtype}{int}\ start\_y,\ \textcolor{keywordtype}{int}\ goal\_x,\ \textcolor{keywordtype}{int}\ goal\_y)\ \textcolor{keyword}{const};\ }
+\DoxyCodeLine{00131\ \ \ \ \ \textcolor{keywordtype}{void}\ saveToFile(\textcolor{keyword}{const}\ std::string\&\ filename);}
+\DoxyCodeLine{00132\ }
+\DoxyCodeLine{00133\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00138\ \ \ \ \ \mbox{\hyperlink{class_dungeon_generator_a4e946dfef6e366b9bc8515d411f780a8}{DungeonGenerator}}(\textcolor{keywordtype}{int}\ size);}
+\DoxyCodeLine{00139\ }
+\DoxyCodeLine{00143\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_dungeon_generator_ad64d3e2f2c2958e4796acd6eb69c0c84}{generate}}(\textcolor{keyword}{const}\ std::string\&\ levelFilename,\ \textcolor{keyword}{const}\ std::string\&\ playerFilename,\ \textcolor{keyword}{const}\ std::string\&\ enemyFilename);}
+\DoxyCodeLine{00144\ \};}
+\DoxyCodeLine{00145\ }
+
+\end{DoxyCode}

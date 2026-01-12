@@ -1,0 +1,73 @@
+\doxysection{Game\+Core.\+h}
+\hypertarget{_game_core_8h_source}{}\label{_game_core_8h_source}\mbox{\hyperlink{_game_core_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{preprocessor}{\#ifndef\ GAMECORE\_H}}
+\DoxyCodeLine{00002\ \textcolor{preprocessor}{\#define\ GAMECORE\_H}}
+\DoxyCodeLine{00003\ }
+\DoxyCodeLine{00004\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{_constants_8h}{Constants.h}}"{}}}
+\DoxyCodeLine{00005\ \textcolor{preprocessor}{\#include\ <atomic>}}
+\DoxyCodeLine{00006\ \textcolor{preprocessor}{\#include\ <thread>}}
+\DoxyCodeLine{00007\ \textcolor{preprocessor}{\#include\ <chrono>}}
+\DoxyCodeLine{00008\ \textcolor{preprocessor}{\#include\ <string>}}
+\DoxyCodeLine{00009\ \textcolor{preprocessor}{\#include\ <SFML/Graphics.hpp>}}
+\DoxyCodeLine{00010\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{_constants_8h}{Constants.h}}"{}}}
+\DoxyCodeLine{00011\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{_dungeon_8h}{Dungeon.h}}"{}}}
+\DoxyCodeLine{00012\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{_dungeon_generator_8h}{DungeonGenerator.h}}"{}}}
+\DoxyCodeLine{00013\ }
+\DoxyCodeLine{00017\ \textcolor{keyword}{enum\ class}\ \mbox{\hyperlink{_game_core_8h_a7899b65f1ea0f655e4bbf8d2a5714285}{GameState}}\ \{}
+\DoxyCodeLine{00018\ \ \ \ \ \mbox{\hyperlink{_game_core_8h_a7899b65f1ea0f655e4bbf8d2a5714285ac9dbb2b7c84159b632d71e512eba8428}{Playing}},\ }
+\DoxyCodeLine{00019\ \ \ \ \ \mbox{\hyperlink{_game_core_8h_a7899b65f1ea0f655e4bbf8d2a5714285ae99180abf47a8b3a856e0bcb2656990a}{Paused}},\ }
+\DoxyCodeLine{00020\ \};}
+\DoxyCodeLine{00021\ }
+\DoxyCodeLine{00026\ \textcolor{keyword}{class\ }\mbox{\hyperlink{class_game}{Game}}\ \{}
+\DoxyCodeLine{00027\ }
+\DoxyCodeLine{00028\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00033\ \ \ \ \ \mbox{\hyperlink{class_game_a68d9605983a6ef2e86e980e7fcae50b5}{Game}}(\textcolor{keywordtype}{int}\ givenLevelNumber);}
+\DoxyCodeLine{00034\ }
+\DoxyCodeLine{00035\ \ \ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{class_game_a50e3dc3e42e377e4b642ea0b04493811}{windowLength}},\ \mbox{\hyperlink{class_game_a5cc348b64b628b0eadbbe11b7e3d716f}{windowWidth}};\ }
+\DoxyCodeLine{00036\ \ \ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{class_game_a49c24dab99b73db330c58de0fd131b5d}{charInfoLength}},\ \mbox{\hyperlink{class_game_abc7670d0d80f67b7dfe0dbbd151bf23b}{charInfoWidth}},\ \mbox{\hyperlink{class_game_affc779c6a1198f27738def323acc391b}{gameWindowLength}},\ \mbox{\hyperlink{class_game_a33fd5cb775a721ae34997b940658efb8}{gameWindowWidth}};\ }
+\DoxyCodeLine{00037\ \ \ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{class_game_ac2c15b1a2f5f8a9095682d4624848d94}{pauseSelectedOption}}\ =\ 0;\ }
+\DoxyCodeLine{00038\ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{class_game_a026034417d95688ab99ba2e96e064b7f}{fullscreen}}\ =\ \textcolor{keyword}{false};\ }
+\DoxyCodeLine{00048\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_game_aa1839363167991a6397b30708aa7b5f3}{setWindowSizes}}(sf::RenderWindow\&\ window,\ \textcolor{keywordtype}{int}\&\ smallerBoxesLength,\ \textcolor{keywordtype}{int}\&\ smallerBoxesWidth,\ \textcolor{keywordtype}{int}\&\ \mbox{\hyperlink{class_game_affc779c6a1198f27738def323acc391b}{gameWindowLength}},\ \textcolor{keywordtype}{int}\&\ \mbox{\hyperlink{class_game_a33fd5cb775a721ae34997b940658efb8}{gameWindowWidth}});}
+\DoxyCodeLine{00049\ }
+\DoxyCodeLine{00055\ \ \ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{class_game_ae37808aba56362a2502c061b135dd0ed}{run}}(sf::RenderWindow\&\ window);}
+\DoxyCodeLine{00056\ }
+\DoxyCodeLine{00061\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_game_ad90480bb8168dde2dec57c28f6f0fa96}{initializePlayerInfo}}(\textcolor{keyword}{const}\ std::string\&\ filename);}
+\DoxyCodeLine{00062\ }
+\DoxyCodeLine{00068\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_game_ac998886051d7af2c21d2cfe3b0358fc2}{savePlayerAttributes}}(\textcolor{keyword}{const}\ std::string\&\ filename,\ \textcolor{keyword}{const}\ \mbox{\hyperlink{class_game_character}{GameCharacter}}\&\ player);}
+\DoxyCodeLine{00069\ }
+\DoxyCodeLine{00075\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_game_a9caec483c66322a7ed7d362ee71d1d92}{savePlayerInfo}}(\textcolor{keyword}{const}\ std::string\&\ filename,\ \textcolor{keyword}{const}\ \mbox{\hyperlink{class_game_character}{GameCharacter}}\&\ player);}
+\DoxyCodeLine{00076\ }
+\DoxyCodeLine{00082\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_game_ab5f75cafa6c87b081c51df675d7d60fa}{loadNextLevel}}(sf::RenderWindow\&\ window,\ \textcolor{keyword}{const}\ \mbox{\hyperlink{class_game_character}{GameCharacter}}\&\ player);}
+\DoxyCodeLine{00083\ }
+\DoxyCodeLine{00088\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_game_a9eb290c9eb79462658fd97e6adddc8a8}{setLevelNumber}}(\textcolor{keywordtype}{int}\ givenLevelNumber);}
+\DoxyCodeLine{00089\ }
+\DoxyCodeLine{00090\ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00091\ \ \ \ \ \textcolor{keywordtype}{int}\ levelNumber\ =\ 1;\ }
+\DoxyCodeLine{00092\ \ \ \ \ sf::Text\ saveText;\ }
+\DoxyCodeLine{00093\ \ \ \ \ sf::Text\ menuText;\ }
+\DoxyCodeLine{00094\ \ \ \ \ sf::Font\ font;\ }
+\DoxyCodeLine{00095\ \ \ \ \ std::string\ fileName;\ }
+\DoxyCodeLine{00096\ \ \ \ \ \mbox{\hyperlink{_game_core_8h_a7899b65f1ea0f655e4bbf8d2a5714285}{GameState}}\ gameState;\ }
+\DoxyCodeLine{00097\ \ \ \ \ \textcolor{keywordtype}{bool}\ isNextLevel\ =\ \textcolor{keyword}{false};\ }
+\DoxyCodeLine{00098\ \ \ \ \ \textcolor{keywordtype}{bool}\ isEndOfLevel\ =\ \textcolor{keyword}{false};\ }
+\DoxyCodeLine{00106\ \ \ \ \ \textcolor{keywordtype}{void}\ getInput(sf::RenderWindow\&\ window,\ \mbox{\hyperlink{class_dungeon}{Dungeon}}\&\ dungeon,\ \mbox{\hyperlink{class_game_character}{GameCharacter}}\&\ player);}
+\DoxyCodeLine{00107\ }
+\DoxyCodeLine{00115\ \ \ \ \ \textcolor{keywordtype}{void}\ handleActions(sf::Event\&\ event,\ sf::RenderWindow\&\ window,\ \mbox{\hyperlink{class_dungeon}{Dungeon}}\&\ dungeon,\ \mbox{\hyperlink{class_game_character}{GameCharacter}}\&\ player);}
+\DoxyCodeLine{00116\ }
+\DoxyCodeLine{00123\ \ \ \ \ \textcolor{keywordtype}{void}\ toggleFullscreen(sf::RenderWindow\&\ window,\ \mbox{\hyperlink{class_game_character}{GameCharacter}}\&\ player,\ \mbox{\hyperlink{class_dungeon}{Dungeon}}\&\ dungeon);}
+\DoxyCodeLine{00124\ }
+\DoxyCodeLine{00131\ \ \ \ \ \textcolor{keywordtype}{void}\ handleMouseClick(sf::RenderWindow\&\ window,\ \mbox{\hyperlink{class_game_character}{GameCharacter}}\&\ player,\ \mbox{\hyperlink{class_dungeon}{Dungeon}}\&\ dungeon);}
+\DoxyCodeLine{00132\ }
+\DoxyCodeLine{00138\ \ \ \ \ \textcolor{keywordtype}{void}\ handlePauseMenu(sf::Event\&\ event,\ \mbox{\hyperlink{class_game_character}{GameCharacter}}\&\ player);}
+\DoxyCodeLine{00139\ }
+\DoxyCodeLine{00145\ \ \ \ \ \textcolor{keywordtype}{void}\ handleMovement(\mbox{\hyperlink{class_dungeon}{Dungeon}}\&\ dungeon,\ \mbox{\hyperlink{class_game_character}{GameCharacter}}\&\ player);}
+\DoxyCodeLine{00146\ }
+\DoxyCodeLine{00151\ \ \ \ \ \textcolor{keywordtype}{void}\ saveGame(\textcolor{keyword}{const}\ \mbox{\hyperlink{class_game_character}{GameCharacter}}\&\ player);}
+\DoxyCodeLine{00152\ }
+\DoxyCodeLine{00157\ \ \ \ \ \textcolor{keywordtype}{void}\ handleMenu(sf::RenderWindow\&\ window);}
+\DoxyCodeLine{00158\ \};}
+\DoxyCodeLine{00159\ }
+\DoxyCodeLine{00160\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//\ GAMECORE\_H}}
+
+\end{DoxyCode}

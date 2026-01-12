@@ -1,0 +1,285 @@
+\doxysection{Dungeon Class Reference}
+\hypertarget{class_dungeon}{}\label{class_dungeon}\index{Dungeon@{Dungeon}}
+
+
+Represents the dungeon environment where the game takes place.  
+
+
+
+
+{\ttfamily \#include $<$Dungeon.\+h$>$}
+
+Inheritance diagram for Dungeon\+:\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[height=2.000000cm]{class_dungeon}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{class_dungeon_a38193118c30b3c8a31b6da5bb6e74031}{Dungeon}} (int width, int height, \mbox{\hyperlink{class_game_character}{Game\+Character}} \&given\+Player, sf\+::\+Vector2u given\+Tile\+Size, std\+::vector$<$ int $>$ \&walkable\+\_\+tiles)
+\begin{DoxyCompactList}\small\item\em Constructor for \doxylink{class_dungeon}{Dungeon} class. \end{DoxyCompactList}\item 
+sf\+::\+Shader \& \mbox{\hyperlink{class_dungeon_aa995fac0aed6ea494ac0b4788ee06a6c}{get\+Shader}} ()
+\item 
+bool \mbox{\hyperlink{class_dungeon_ad8544971c4cfb95ad4e0f6a3450dfc47}{load}} (const std\+::string \&tileset, const std\+::string \&level\+Name, const std\+::string \&enemy\+Set, const std\+::string \&enemies\+File, const std\+::string \&item\+Set, const std\+::string \&player\+File, int given\+Level\+Number)
+\begin{DoxyCompactList}\small\item\em Loads the dungeon environment from files. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{class_dungeon_a84487bed2478520094e48702ec9b03e2}{update}} ()
+\begin{DoxyCompactList}\small\item\em Updates the dungeon environment. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{class_dungeon_aac6554436ebb337e9dc193a48e3766eb}{set\+Sizes}} (int new\+Screen\+Width, int new\+Screen\+Length)
+\begin{DoxyCompactList}\small\item\em Sets the sizes of the dungeon. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{class_dungeon_ad2280d3b06e40870eedcd0f9f67302ee}{is\+Walkable}} (int x, int y) const
+\begin{DoxyCompactList}\small\item\em Checks if a tile is walkable. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{class_dungeon_a8807c620fed67578131b01969e71849d}{is\+Not\+Enemy\+At}} (int x, int y) const
+\begin{DoxyCompactList}\small\item\em Checks if there is no enemy at a specific tile. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{class_dungeon_aa0308d2cf7f05ef877359c396ca069d0}{damage\+Enemy}} (int x, int y, int damage)
+\begin{DoxyCompactList}\small\item\em Damages an enemy at a specific tile. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{class_dungeon_aca5b6fb032abfaf8ff02915414abb7a4}{pick\+Item}} (\mbox{\hyperlink{class_game_character}{Game\+Character}} \&player)
+\begin{DoxyCompactList}\small\item\em Picks up an item for the player character based on the player\textquotesingle{}s location. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{class_dungeon_ad7e8464987d9c98b1a2ed14878ac6b75}{is\+Exit}} (int x, int y) const
+\begin{DoxyCompactList}\small\item\em Checks if a tile is an exit tile. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Public Attributes}
+\begin{DoxyCompactItemize}
+\item 
+int \mbox{\hyperlink{class_dungeon_a0f3ccae692f4911113dadbdb934c0689}{view\+Width}}
+\item 
+int \mbox{\hyperlink{class_dungeon_a410bec53bb4df5c72fe9758c18d71915}{view\+Height}}
+\item 
+int \mbox{\hyperlink{class_dungeon_a14277afeaf474dd1b2738c8e26a4aeca}{level\+Number}} = 0
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Friends}
+\begin{DoxyCompactItemize}
+\item 
+class \mbox{\hyperlink{class_dungeon_a8adc047cf3f7d79ce9812c1ca821e95d}{AStar}}
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Represents the dungeon environment where the game takes place. 
+
+\doxysubsection{Constructor \& Destructor Documentation}
+\Hypertarget{class_dungeon_a38193118c30b3c8a31b6da5bb6e74031}\index{Dungeon@{Dungeon}!Dungeon@{Dungeon}}
+\index{Dungeon@{Dungeon}!Dungeon@{Dungeon}}
+\doxysubsubsection{\texorpdfstring{Dungeon()}{Dungeon()}}
+{\footnotesize\ttfamily \label{class_dungeon_a38193118c30b3c8a31b6da5bb6e74031} 
+Dungeon\+::\+Dungeon (\begin{DoxyParamCaption}\item[{int}]{width}{, }\item[{int}]{height}{, }\item[{\mbox{\hyperlink{class_game_character}{Game\+Character}} \&}]{given\+Player}{, }\item[{sf\+::\+Vector2u}]{given\+Tile\+Size}{, }\item[{std\+::vector$<$ int $>$ \&}]{walkable\+\_\+tiles}{}\end{DoxyParamCaption})}
+
+
+
+Constructor for \doxylink{class_dungeon}{Dungeon} class. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em width} & Width of the dungeon \\
+\hline
+{\em height} & Height of the dungeon \\
+\hline
+{\em given\+Player} & Reference to the player character \\
+\hline
+{\em given\+Tile\+Size} & Size of each tile \\
+\hline
+{\em walkable\+\_\+tiles} & Reference to the walkable tiles \\
+\hline
+\end{DoxyParams}
+
+
+\doxysubsection{Member Function Documentation}
+\Hypertarget{class_dungeon_aa0308d2cf7f05ef877359c396ca069d0}\index{Dungeon@{Dungeon}!damageEnemy@{damageEnemy}}
+\index{damageEnemy@{damageEnemy}!Dungeon@{Dungeon}}
+\doxysubsubsection{\texorpdfstring{damageEnemy()}{damageEnemy()}}
+{\footnotesize\ttfamily \label{class_dungeon_aa0308d2cf7f05ef877359c396ca069d0} 
+bool Dungeon\+::damage\+Enemy (\begin{DoxyParamCaption}\item[{int}]{x}{, }\item[{int}]{y}{, }\item[{int}]{damage}{}\end{DoxyParamCaption})}
+
+
+
+Damages an enemy at a specific tile. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em x} & X-\/coordinate of the tile \\
+\hline
+{\em y} & Y-\/coordinate of the tile \\
+\hline
+{\em damage} & Amount of damage to inflict \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+True if an enemy was damaged, otherwise false 
+\end{DoxyReturn}
+\Hypertarget{class_dungeon_aa995fac0aed6ea494ac0b4788ee06a6c}\index{Dungeon@{Dungeon}!getShader@{getShader}}
+\index{getShader@{getShader}!Dungeon@{Dungeon}}
+\doxysubsubsection{\texorpdfstring{getShader()}{getShader()}}
+{\footnotesize\ttfamily \label{class_dungeon_aa995fac0aed6ea494ac0b4788ee06a6c} 
+sf\+::\+Shader \& Dungeon\+::get\+Shader (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+\Hypertarget{class_dungeon_ad7e8464987d9c98b1a2ed14878ac6b75}\index{Dungeon@{Dungeon}!isExit@{isExit}}
+\index{isExit@{isExit}!Dungeon@{Dungeon}}
+\doxysubsubsection{\texorpdfstring{isExit()}{isExit()}}
+{\footnotesize\ttfamily \label{class_dungeon_ad7e8464987d9c98b1a2ed14878ac6b75} 
+bool Dungeon\+::is\+Exit (\begin{DoxyParamCaption}\item[{int}]{x}{, }\item[{int}]{y}{}\end{DoxyParamCaption}) const}
+
+
+
+Checks if a tile is an exit tile. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em x} & X-\/coordinate of the tile \\
+\hline
+{\em y} & Y-\/coordinate of the tile \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+True if the tile is an exit, otherwise false 
+\end{DoxyReturn}
+\Hypertarget{class_dungeon_a8807c620fed67578131b01969e71849d}\index{Dungeon@{Dungeon}!isNotEnemyAt@{isNotEnemyAt}}
+\index{isNotEnemyAt@{isNotEnemyAt}!Dungeon@{Dungeon}}
+\doxysubsubsection{\texorpdfstring{isNotEnemyAt()}{isNotEnemyAt()}}
+{\footnotesize\ttfamily \label{class_dungeon_a8807c620fed67578131b01969e71849d} 
+bool Dungeon\+::is\+Not\+Enemy\+At (\begin{DoxyParamCaption}\item[{int}]{x}{, }\item[{int}]{y}{}\end{DoxyParamCaption}) const}
+
+
+
+Checks if there is no enemy at a specific tile. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em x} & X-\/coordinate of the tile \\
+\hline
+{\em y} & Y-\/coordinate of the tile \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+True if there is no enemy, otherwise false 
+\end{DoxyReturn}
+\Hypertarget{class_dungeon_ad2280d3b06e40870eedcd0f9f67302ee}\index{Dungeon@{Dungeon}!isWalkable@{isWalkable}}
+\index{isWalkable@{isWalkable}!Dungeon@{Dungeon}}
+\doxysubsubsection{\texorpdfstring{isWalkable()}{isWalkable()}}
+{\footnotesize\ttfamily \label{class_dungeon_ad2280d3b06e40870eedcd0f9f67302ee} 
+bool Dungeon\+::is\+Walkable (\begin{DoxyParamCaption}\item[{int}]{x}{, }\item[{int}]{y}{}\end{DoxyParamCaption}) const}
+
+
+
+Checks if a tile is walkable. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em x} & X-\/coordinate of the tile \\
+\hline
+{\em y} & Y-\/coordinate of the tile \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+True if the tile is walkable, otherwise false 
+\end{DoxyReturn}
+\Hypertarget{class_dungeon_ad8544971c4cfb95ad4e0f6a3450dfc47}\index{Dungeon@{Dungeon}!load@{load}}
+\index{load@{load}!Dungeon@{Dungeon}}
+\doxysubsubsection{\texorpdfstring{load()}{load()}}
+{\footnotesize\ttfamily \label{class_dungeon_ad8544971c4cfb95ad4e0f6a3450dfc47} 
+bool Dungeon\+::load (\begin{DoxyParamCaption}\item[{const std\+::string \&}]{tileset}{, }\item[{const std\+::string \&}]{level\+Name}{, }\item[{const std\+::string \&}]{enemy\+Set}{, }\item[{const std\+::string \&}]{enemies\+File}{, }\item[{const std\+::string \&}]{item\+Set}{, }\item[{const std\+::string \&}]{player\+File}{, }\item[{int}]{given\+Level\+Number}{}\end{DoxyParamCaption})}
+
+
+
+Loads the dungeon environment from files. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em tileset} & Path to the tileset image file \\
+\hline
+{\em level\+Name} & Name of the level file \\
+\hline
+{\em enemy\+Set} & Path to the enemy set image file \\
+\hline
+{\em enemies\+File} & Name of the enemies file \\
+\hline
+{\em item\+Set} & Path to the item set image file \\
+\hline
+{\em player\+File} & Name of the player file \\
+\hline
+{\em given\+Level\+Number} & Number of the level to load \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+True if loading is successful, otherwise false 
+\end{DoxyReturn}
+\Hypertarget{class_dungeon_aca5b6fb032abfaf8ff02915414abb7a4}\index{Dungeon@{Dungeon}!pickItem@{pickItem}}
+\index{pickItem@{pickItem}!Dungeon@{Dungeon}}
+\doxysubsubsection{\texorpdfstring{pickItem()}{pickItem()}}
+{\footnotesize\ttfamily \label{class_dungeon_aca5b6fb032abfaf8ff02915414abb7a4} 
+bool Dungeon\+::pick\+Item (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{class_game_character}{Game\+Character}} \&}]{player}{}\end{DoxyParamCaption})}
+
+
+
+Picks up an item for the player character based on the player\textquotesingle{}s location. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em player} & Reference to the player character \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+True if an item was picked up, otherwise false 
+\end{DoxyReturn}
+\Hypertarget{class_dungeon_aac6554436ebb337e9dc193a48e3766eb}\index{Dungeon@{Dungeon}!setSizes@{setSizes}}
+\index{setSizes@{setSizes}!Dungeon@{Dungeon}}
+\doxysubsubsection{\texorpdfstring{setSizes()}{setSizes()}}
+{\footnotesize\ttfamily \label{class_dungeon_aac6554436ebb337e9dc193a48e3766eb} 
+void Dungeon\+::set\+Sizes (\begin{DoxyParamCaption}\item[{int}]{new\+Screen\+Width}{, }\item[{int}]{new\+Screen\+Length}{}\end{DoxyParamCaption})}
+
+
+
+Sets the sizes of the dungeon. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em new\+Screen\+Width} & New screen width \\
+\hline
+{\em new\+Screen\+Length} & New screen length \\
+\hline
+\end{DoxyParams}
+\Hypertarget{class_dungeon_a84487bed2478520094e48702ec9b03e2}\index{Dungeon@{Dungeon}!update@{update}}
+\index{update@{update}!Dungeon@{Dungeon}}
+\doxysubsubsection{\texorpdfstring{update()}{update()}}
+{\footnotesize\ttfamily \label{class_dungeon_a84487bed2478520094e48702ec9b03e2} 
+void Dungeon\+::update (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Updates the dungeon environment. 
+
+
+
+\doxysubsection{Friends And Related Symbol Documentation}
+\Hypertarget{class_dungeon_a8adc047cf3f7d79ce9812c1ca821e95d}\index{Dungeon@{Dungeon}!AStar@{AStar}}
+\index{AStar@{AStar}!Dungeon@{Dungeon}}
+\doxysubsubsection{\texorpdfstring{AStar}{AStar}}
+{\footnotesize\ttfamily \label{class_dungeon_a8adc047cf3f7d79ce9812c1ca821e95d} 
+friend class \mbox{\hyperlink{class_a_star}{AStar}}\hspace{0.3cm}{\ttfamily [friend]}}
+
+Friend class for A\texorpdfstring{$\ast$}{*} pathfinding algorithm 
+
+\doxysubsection{Member Data Documentation}
+\Hypertarget{class_dungeon_a14277afeaf474dd1b2738c8e26a4aeca}\index{Dungeon@{Dungeon}!levelNumber@{levelNumber}}
+\index{levelNumber@{levelNumber}!Dungeon@{Dungeon}}
+\doxysubsubsection{\texorpdfstring{levelNumber}{levelNumber}}
+{\footnotesize\ttfamily \label{class_dungeon_a14277afeaf474dd1b2738c8e26a4aeca} 
+int Dungeon\+::level\+Number = 0}
+
+Number of the current level \Hypertarget{class_dungeon_a410bec53bb4df5c72fe9758c18d71915}\index{Dungeon@{Dungeon}!viewHeight@{viewHeight}}
+\index{viewHeight@{viewHeight}!Dungeon@{Dungeon}}
+\doxysubsubsection{\texorpdfstring{viewHeight}{viewHeight}}
+{\footnotesize\ttfamily \label{class_dungeon_a410bec53bb4df5c72fe9758c18d71915} 
+int Dungeon\+::view\+Height}
+
+Height of the visible area \Hypertarget{class_dungeon_a0f3ccae692f4911113dadbdb934c0689}\index{Dungeon@{Dungeon}!viewWidth@{viewWidth}}
+\index{viewWidth@{viewWidth}!Dungeon@{Dungeon}}
+\doxysubsubsection{\texorpdfstring{viewWidth}{viewWidth}}
+{\footnotesize\ttfamily \label{class_dungeon_a0f3ccae692f4911113dadbdb934c0689} 
+int Dungeon\+::view\+Width}
+
+Width of the visible area 
+
+The documentation for this class was generated from the following files\+:\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{_dungeon_8h}{Dungeon.\+h}}\item 
+\mbox{\hyperlink{_dungeon_8cpp}{Dungeon.\+cpp}}\end{DoxyCompactItemize}

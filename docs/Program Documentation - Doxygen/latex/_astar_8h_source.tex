@@ -1,0 +1,43 @@
+\doxysection{Astar.\+h}
+\hypertarget{_astar_8h_source}{}\label{_astar_8h_source}\mbox{\hyperlink{_astar_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{preprocessor}{\#ifndef\ ASTAR\_H}}
+\DoxyCodeLine{00002\ \textcolor{preprocessor}{\#define\ ASTAR\_H}}
+\DoxyCodeLine{00003\ }
+\DoxyCodeLine{00004\ \textcolor{preprocessor}{\#include\ <iostream>}}
+\DoxyCodeLine{00005\ \textcolor{preprocessor}{\#include\ <vector>}}
+\DoxyCodeLine{00006\ \textcolor{preprocessor}{\#include\ <queue>}}
+\DoxyCodeLine{00007\ \textcolor{preprocessor}{\#include\ <cmath>}}
+\DoxyCodeLine{00008\ \textcolor{preprocessor}{\#include\ <algorithm>}}
+\DoxyCodeLine{00009\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{_enemy_8h}{Enemy.h}}"{}}}
+\DoxyCodeLine{00010\ }
+\DoxyCodeLine{00011\ \textcolor{keyword}{class\ }\mbox{\hyperlink{class_dungeon}{Dungeon}};}
+\DoxyCodeLine{00012\ }
+\DoxyCodeLine{00017\ \textcolor{keyword}{struct\ }\mbox{\hyperlink{struct_node}{Node}}\ \{}
+\DoxyCodeLine{00018\ \ \ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{struct_node_aff1029a518bdc2651007b8856f958364}{x}},\ \mbox{\hyperlink{struct_node_aa3e5b5240023b4528ae85057b3324202}{y}};\ }
+\DoxyCodeLine{00019\ \ \ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{struct_node_a0b249888eacdec6c623ec8c58b230c48}{g}};\ \ \ \ }
+\DoxyCodeLine{00020\ \ \ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{struct_node_afb5a7ac7536a9e09488bb685420cd78a}{h}};\ \ \ \ }
+\DoxyCodeLine{00021\ \ \ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{struct_node_a32fbe9e0f4fc9e9d1845ce808738d7ab}{f}};\ \ \ \ }
+\DoxyCodeLine{00030\ \ \ \ \ \mbox{\hyperlink{struct_node_a4fc8bc6b7ca7ac3730aa42737d699d29}{Node}}(\textcolor{keywordtype}{int}\ \_x,\ \textcolor{keywordtype}{int}\ \_y,\ \textcolor{keywordtype}{int}\ \_g,\ \textcolor{keywordtype}{int}\ \_h)\ :\ \mbox{\hyperlink{struct_node_aff1029a518bdc2651007b8856f958364}{x}}(\_x),\ \mbox{\hyperlink{struct_node_aa3e5b5240023b4528ae85057b3324202}{y}}(\_y),\ \mbox{\hyperlink{struct_node_a0b249888eacdec6c623ec8c58b230c48}{g}}(\_g),\ \mbox{\hyperlink{struct_node_afb5a7ac7536a9e09488bb685420cd78a}{h}}(\_h),\ \mbox{\hyperlink{struct_node_a32fbe9e0f4fc9e9d1845ce808738d7ab}{f}}(\_g\ +\ \_h)\ \{\}}
+\DoxyCodeLine{00031\ }
+\DoxyCodeLine{00037\ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{struct_node_acbf4c424e4e58ae45491583204bd80ce}{operator<}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{struct_node}{Node}}\&\ other)\textcolor{keyword}{\ const\ }\{}
+\DoxyCodeLine{00038\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{struct_node_a32fbe9e0f4fc9e9d1845ce808738d7ab}{f}}\ >\ other.\mbox{\hyperlink{struct_node_a32fbe9e0f4fc9e9d1845ce808738d7ab}{f}};\ }
+\DoxyCodeLine{00039\ \ \ \ \ \}}
+\DoxyCodeLine{00040\ \};}
+\DoxyCodeLine{00041\ }
+\DoxyCodeLine{00046\ \textcolor{keyword}{class\ }\mbox{\hyperlink{class_a_star}{AStar}}\ \{}
+\DoxyCodeLine{00047\ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00048\ \ \ \ \ \mbox{\hyperlink{class_dungeon}{Dungeon}}\&\ dungeon;\ }
+\DoxyCodeLine{00058\ \ \ \ \ \textcolor{keywordtype}{int}\ heuristic(\textcolor{keywordtype}{int}\ x,\ \textcolor{keywordtype}{int}\ y,\ \textcolor{keywordtype}{int}\ goal\_x,\ \textcolor{keywordtype}{int}\ goal\_y);}
+\DoxyCodeLine{00059\ }
+\DoxyCodeLine{00067\ \ \ \ \ std::vector<Node>\ getNeighbors(\textcolor{keyword}{const}\ \mbox{\hyperlink{struct_node}{Node}}\&\ node,\ \textcolor{keywordtype}{int}\ goal\_x,\ \textcolor{keywordtype}{int}\ goal\_y);}
+\DoxyCodeLine{00068\ }
+\DoxyCodeLine{00069\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00074\ \ \ \ \ \mbox{\hyperlink{class_a_star_ab8da67db16340320fe1e1d1038aba125}{AStar}}(\mbox{\hyperlink{class_dungeon}{Dungeon}}\&\ dungeon);}
+\DoxyCodeLine{00075\ }
+\DoxyCodeLine{00084\ \ \ \ \ std::vector<std::pair<int,\ int>>\ \mbox{\hyperlink{class_a_star_a4770a60bc1e1cabb8d5f17c5406429dd}{findPath}}(\textcolor{keywordtype}{int}\ start\_x,\ \textcolor{keywordtype}{int}\ start\_y,\ \textcolor{keywordtype}{int}\ goal\_x,\ \textcolor{keywordtype}{int}\ goal\_y);}
+\DoxyCodeLine{00085\ \};}
+\DoxyCodeLine{00086\ }
+\DoxyCodeLine{00087\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//\ ASTAR\_H}}
+
+\end{DoxyCode}

@@ -1,0 +1,28 @@
+\doxysection{Item.\+h}
+\hypertarget{_item_8h_source}{}\label{_item_8h_source}\mbox{\hyperlink{_item_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{preprocessor}{\#ifndef\ ITEM\_H}}
+\DoxyCodeLine{00002\ \textcolor{preprocessor}{\#define\ ITEM\_H}}
+\DoxyCodeLine{00003\ }
+\DoxyCodeLine{00008\ \textcolor{keyword}{enum\ class}\ \mbox{\hyperlink{_item_8h_a443f647757dde85043b49343f5cbe66b}{ItemType}}\ \{}
+\DoxyCodeLine{00009\ \ \ \ \ \mbox{\hyperlink{_item_8h_a443f647757dde85043b49343f5cbe66bab03361d0bb89b453bc661217b6eb284c}{LANTERN}},\ }
+\DoxyCodeLine{00010\ \ \ \ \ \mbox{\hyperlink{_item_8h_a443f647757dde85043b49343f5cbe66ba0e4e2cd731d2f8d4f1e5ae8f499630f7}{ARMOR}},\ \ \ }
+\DoxyCodeLine{00011\ \ \ \ \ \mbox{\hyperlink{_item_8h_a443f647757dde85043b49343f5cbe66bacbd2d4a26a53d662f50ce88a33d98f5b}{SWORD}}\ \ \ \ }
+\DoxyCodeLine{00012\ \};}
+\DoxyCodeLine{00013\ }
+\DoxyCodeLine{00018\ \textcolor{keyword}{class\ }\mbox{\hyperlink{class_item}{Item}}\ \{}
+\DoxyCodeLine{00019\ \ \ \ \ \textcolor{keyword}{friend}\ \textcolor{keyword}{class\ }\mbox{\hyperlink{class_dungeon}{Dungeon}};\ }
+\DoxyCodeLine{00020\ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00021\ \ \ \ \ \textcolor{keywordtype}{int}\ x\ =\ -\/1;\ }
+\DoxyCodeLine{00022\ \ \ \ \ \textcolor{keywordtype}{int}\ y\ =\ -\/1;\ }
+\DoxyCodeLine{00023\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00024\ \ \ \ \ \mbox{\hyperlink{_item_8h_a443f647757dde85043b49343f5cbe66b}{ItemType}}\ \mbox{\hyperlink{class_item_a3a58b8b450282d765d8ab445b7e6a4e3}{type}};\ }
+\DoxyCodeLine{00025\ \ \ \textcolor{comment}{//\ \ int\ level;\ /**<\ Level\ of\ the\ item\ */}}
+\DoxyCodeLine{00026\ \ \ \ \ \textcolor{keywordtype}{float}\ \mbox{\hyperlink{class_item_ae32b2cf052359c496f9c6f24caef3608}{modifier}};\ }
+\DoxyCodeLine{00033\ \ \ \ \ \mbox{\hyperlink{class_item_a395a7afefd32c13e42e80ae3e469f507}{Item}}(\mbox{\hyperlink{_item_8h_a443f647757dde85043b49343f5cbe66b}{ItemType}}\ itemType,\ \textcolor{keywordtype}{float}\ itemModifier)}
+\DoxyCodeLine{00034\ \ \ \ \ \ \ \ \ :\ \mbox{\hyperlink{class_item_a3a58b8b450282d765d8ab445b7e6a4e3}{type}}(itemType),\ \mbox{\hyperlink{class_item_ae32b2cf052359c496f9c6f24caef3608}{modifier}}(itemModifier)\ \{\}}
+\DoxyCodeLine{00035\ \};}
+\DoxyCodeLine{00036\ }
+\DoxyCodeLine{00037\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//\ ITEM\_H}}
+
+\end{DoxyCode}
